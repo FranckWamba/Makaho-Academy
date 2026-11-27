@@ -1,0 +1,22 @@
+MAKAHO BOUTIQUE - SITE E-COMMERCE (WhatsApp)
+=============================================
+Site 100 % statique (HTML/CSS/JS), sans base de données : chaque bouton "Commander" ouvre WhatsApp
+(+237 674 17 22 25) avec un message déjà rédigé. Le panier est conservé dans le navigateur du client.
+
+Pages : index.html (accueil), catalogue.html (boutique + filtres), 404.html
+Fichiers : styles.css, main.js (bloc CONFIG en haut), products.js (catalogue), assets/
+
+METTRE À JOUR LE CATALOGUE  -> products.js
+- ATTENTION : les produits et prix actuels sont des EXEMPLES à remplacer par votre vrai stock.
+- Un produit = un bloc { id, cat, nom, prix, type, hue, desc ... }. Copiez-collez un bloc pour en ajouter.
+- Vraie photo : déposez-la dans assets/ et ajoutez  image: "assets/ma-photo.jpg"  (format carré conseillé, 800x800).
+  Sans photo, un visuel illustré de remplacement s'affiche.
+- ancien: 10000  -> affiche un prix barré + l'étiquette "Promo".  vedette: true -> visible sur l'accueil.
+
+RÉGLAGES -> main.js (bloc CONFIG) : numéro WhatsApp, nom de la boutique, liens réseaux sociaux.
+
+MISE EN LIGNE (cPanel)
+1. cPanel > Sous-domaines : créer boutique.makahogroup.com (dossier : boutique.makahogroup.com).
+2. Le fichier .cpanel.yml à la racine du dépôt copie le dossier boutique/ vers
+   /home/wafr9985/boutique.makahogroup.com/ lors du déploiement (Git Version Control > Deploy HEAD Commit).
+3. Activer le certificat SSL (AutoSSL) pour le sous-domaine.
