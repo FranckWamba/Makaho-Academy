@@ -14,6 +14,7 @@ METTRE À JOUR LE CATALOGUE  -> products.js
 - ancien: 10000  -> affiche un prix barré + l'étiquette "Promo".  vedette: true -> visible sur l'accueil.
 
 RÉGLAGES -> main.js (bloc CONFIG) : numéro WhatsApp, nom de la boutique, liens réseaux sociaux.
+Numéros : WhatsApp / commandes +237 674 17 22 25 ; appels +237 696 67 30 09 (liens tel: dans le bandeau, les boutons et le pied de page).
 
 MISE EN LIGNE (cPanel)
 1. cPanel > Sous-domaines : créer boutique.makahogroup.com (dossier : boutique.makahogroup.com).

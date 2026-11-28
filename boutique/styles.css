@@ -105,7 +105,7 @@ p { margin: 0 0 1rem; }
 .hero-card:nth-child(4) { left: 24%; bottom: 0; animation-delay: -5s; transform: rotate(2deg); }
 @keyframes floaty { 0%,100% { translate: 0 0; } 50% { translate: 0 -14px; } }
 @keyframes breathe { 0%,100% { scale: 1; opacity: .8; } 50% { scale: 1.1; opacity: 1; } }
-@media (max-width: 860px) { .hero-in { grid-template-columns: 1fr; gap: 1.5rem; } .hero-art { min-height: 250px; } .hero-art .orb { width: 240px; height: 240px; } .hero-card { width: 118px; padding: .55rem; border-radius: 16px; } .hero-card svg { height: 70px; } .hero-card b { font-size: .7rem; } .hero-card span { font-size: .65rem; } .hero-card:nth-child(2) { left: 0; top: 6%; } .hero-card:nth-child(3) { right: 0; top: 0; width: 128px; } .hero-card:nth-child(4) { left: 31%; bottom: 0; } .topbar { font-size: .72rem; } .topbar a { display: none; } }
+@media (max-width: 860px) { .hero-in { grid-template-columns: 1fr; gap: 1.5rem; } .hero-art { min-height: 250px; } .hero-art .orb { width: 240px; height: 240px; } .hero-card { width: 118px; padding: .55rem; border-radius: 16px; } .hero-card svg { height: 70px; } .hero-card b { font-size: .7rem; } .hero-card span { font-size: .65rem; } .hero-card:nth-child(2) { left: 0; top: 6%; } .hero-card:nth-child(3) { right: 0; top: 0; width: 128px; } .hero-card:nth-child(4) { left: 31%; bottom: 0; } .topbar { font-size: .72rem; } .tb-extra { display: none; } }
 
 /* Catégories */
 .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
@@ -255,3 +255,9 @@ dialog::backdrop { background: rgba(13,21,39,.6); backdrop-filter: blur(3px); }
 .q-thumbs button[aria-pressed="true"] { border-color: var(--gold); }
 .q-thumbs img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 860px) { .hero-card img { height: 70px; } }
+
+/* Bouton d'appel */
+.btn-call { background: var(--ink); color: #fff; box-shadow: 0 10px 26px -10px rgba(13,21,39,.8); }
+.btn-call:hover { background: var(--ink-2); }
+.cta-band .btn + .btn { margin-top: .5rem; }
+@media (max-width: 700px) { .wa-float { display: flex; gap: .5rem; } .wa-float .btn-call { flex: none; width: 56px; padding: 0; } .wa-float .btn-wa { flex: 1; } }

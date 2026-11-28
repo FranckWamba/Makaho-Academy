@@ -5,6 +5,8 @@
 const CONFIG = {
   whatsapp: "237674172225",          // WhatsApp de commande (sans + ni espaces)
   whatsappDisplay: "+237 674 17 22 25",
+  phone: "+237696673009",            // Numéro pour les appels
+  phoneDisplay: "696 67 30 09",
   boutique: "Makaho Boutique",       // Nom affiché dans les messages WhatsApp
   academyUrl: "https://academy.makahogroup.com",
   reseaux: { TikTok: "#", Facebook: "#", Instagram: "#" } // Remplacez "#" par vos liens
