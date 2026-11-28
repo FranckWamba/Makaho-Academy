@@ -5,10 +5,13 @@
    - cat      : bijoux | parfums | deodorants | montres | accessoires
    - type     : forme du visuel de remplacement (ring, necklace, bracelet, earrings, perfume,
                 deodorant, watch, sunglasses, bag, belt) — utilisé tant qu'il n'y a pas de photo
-   - image    : chemin d'une vraie photo, ex. "assets/bague-or.jpg" (remplace le visuel)
+   - image    : chemin d'une vraie photo, ex. "assets/produits/bague-or.jpg" (remplace le visuel)
+   - images   : plusieurs photos [ "a.jpg", "b.jpg" ] : la 1re sert de vignette, toutes sont dans la fiche produit
    - ancien   : ancien prix barré (optionnel) -> affiche l'étiquette "Promo"
    - badge    : "Nouveau", "Best-seller"… (optionnel)
-   - options  : { label: "Volume", valeurs: ["50 ml", "100 ml"] } (optionnel)
+   - options  : liste de choix (optionnel) : [{ label: "Volume", valeurs: ["50 ml", "100 ml"] }]
+                Une valeur peut avoir son propre prix : { v: "100 ml", prix: 6000 }
+                (prix = prix le plus bas ; la boutique affiche alors "Dès …")
    - vedette  : true pour l'afficher sur la page d'accueil
    ========================================================== */
 const CATEGORIES = [
@@ -30,20 +33,31 @@ const PRODUCTS = [
   { id: "creoles", cat: "bijoux", nom: "Boucles d'oreilles créoles", prix: 7500, ancien: 10000, type: "earrings", hue: 20, metal: "gold",
     desc: "Créoles dorées légères, idéales pour toutes les occasions." },
 
-  { id: "parfum-homme", cat: "parfums", nom: "Eau de parfum « Nuit d'Ébène »", prix: 25000, type: "perfume", hue: 232, metal: "gold", badge: "Best-seller", vedette: true,
-    desc: "Sillage boisé et épicé, tenue longue durée. Pensé pour les hommes qui laissent une impression.",
-    options: { label: "Volume", valeurs: ["50 ml", "100 ml"] } },
-  { id: "parfum-femme", cat: "parfums", nom: "Eau de parfum « Fleur d'Or »", prix: 28000, type: "perfume", hue: 335, metal: "gold", vedette: true,
-    desc: "Bouquet floral et vanillé, féminin et lumineux. Un parfum signature.",
-    options: { label: "Volume", valeurs: ["50 ml", "100 ml"] } },
+  { id: "matelot-bleu", cat: "parfums", nom: "Eau de parfum « Matelot » (bleu)", prix: 4000, type: "perfume", hue: 225, metal: "gold", badge: "Best-seller", vedette: true,
+    images: ["assets/produits/matelot-bleu-1.jpg", "assets/produits/matelot-bleu-2.jpg"],
+    desc: "Flacon bleu nuit à l'ancre marine, livré avec sa pochette rayée façon marin. Une fragrance fraîche et distinguée, idéale en cadeau.",
+    options: [{ label: "Volume", valeurs: [{ v: "50 ml", prix: 4000 }, { v: "100 ml", prix: 6000 }] }] },
+  { id: "matelot-rose", cat: "parfums", nom: "Eau de parfum « Matelot » (rose)", prix: 4000, type: "perfume", hue: 340, metal: "gold",
+    /* Photo à venir : ajoutez  image: "assets/produits/matelot-rose.jpg"  quand vous l'aurez */
+    desc: "La version rose de Matelot : même esprit marin, plus doux et plus féminin.",
+    options: [{ label: "Volume", valeurs: [{ v: "50 ml", prix: 4000 }, { v: "100 ml", prix: 6000 }] }] },
+  { id: "24k-white", cat: "parfums", nom: "Eau de parfum « 24K White »", prix: 5000, type: "perfume", hue: 45, metal: "gold", vedette: true,
+    image: "assets/produits/24k-white.jpg",
+    desc: "Flacon blanc et or, coffret élégant. Un parfum lumineux, pensé pour séduire. Format 100 ml." },
+  { id: "24k-red", cat: "parfums", nom: "Eau de parfum « 24K Red »", prix: 5000, type: "perfume", hue: 355, metal: "gold", vedette: true,
+    image: "assets/produits/24k-red.jpg",
+    desc: "Flacon rouge profond avec plaque dorée, coffret assorti. Un sillage intense et audacieux. Format 100 ml." },
+  { id: "24k-homme", cat: "parfums", nom: "Eau de toilette « 24K Homme »", prix: 5000, type: "perfume", hue: 220, metal: "gold", vedette: true,
+    image: "assets/produits/24k-homme.jpg",
+    desc: "Flacon noir mat et or, coffret noir et or. Un parfum masculin affirmé, à offrir ou à s'offrir. Format 100 ml." },
   { id: "brume", cat: "parfums", nom: "Brume parfumée corps & cheveux", prix: 12000, type: "perfume", hue: 160, metal: "silver",
     desc: "Brume légère et fraîche pour parfumer la journée. Format pratique.",
     options: { label: "Senteur", valeurs: ["Vanille", "Fruits rouges", "Fleur blanche"] } },
-  { id: "coffret-duo", cat: "parfums", nom: "Coffret duo parfum + déodorant", prix: 45000, type: "perfume", hue: 45, metal: "gold", badge: "Nouveau", vedette: true,
+  { id: "coffret-duo", cat: "parfums", nom: "Coffret duo parfum + déodorant", prix: 45000, type: "perfume", hue: 45, metal: "gold", badge: "Nouveau",
     desc: "Le coffret cadeau idéal : un parfum et son déodorant assorti, joliment emballés.",
     options: { label: "Pour", valeurs: ["Lui", "Elle"] } },
 
-  { id: "deo-rollon", cat: "deodorants", nom: "Déodorant roll-on homme", prix: 4500, type: "deodorant", hue: 205, metal: "silver", vedette: true,
+  { id: "deo-rollon", cat: "deodorants", nom: "Déodorant roll-on homme", prix: 4500, type: "deodorant", hue: 205, metal: "silver",
     desc: "Protection 48 h, sans traces blanches, séchage rapide." },
   { id: "deo-spray", cat: "deodorants", nom: "Déodorant spray femme", prix: 3500, type: "deodorant", hue: 330, metal: "silver",
     desc: "Fraîcheur florale et douceur, application légère." },

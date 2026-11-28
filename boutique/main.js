@@ -38,11 +38,17 @@ function art(type, hue = 38, metal = "gold") {
   };
   return `<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="200" height="200" fill="${bg}"/><circle cx="100" cy="100" r="82" fill="${bg2}" opacity=".7"/><circle cx="160" cy="40" r="24" fill="#fff" opacity=".3"/>${shapes[type] || shapes.ring}</svg>`;
 }
-const visual = (p) => p.image ? `<img src="${esc(p.image)}" alt="${esc(p.nom)}" loading="lazy" decoding="async">` : art(p.type, p.hue, p.metal);
+const photos = (p) => p.images && p.images.length ? p.images : (p.image ? [p.image] : []);
+const img = (src, alt) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+const visual = (p) => photos(p).length ? img(photos(p)[0], p.nom) : art(p.type, p.hue, p.metal);
+/* Groupes d'options : accepte l'ancien format (objet) ou une liste de groupes ; une valeur peut être "texte" ou { v, prix } */
+const groups = (p) => (!p.options ? [] : (Array.isArray(p.options) ? p.options : [p.options]).map((g) => ({ label: g.label, valeurs: g.valeurs.map((x) => (typeof x === "string" ? { v: x } : x)) })));
+const hasVariants = (p) => groups(p).some((g) => g.valeurs.some((x) => x.prix));
+const priceHtml = (p, prix) => `${hasVariants(p) && prix === undefined ? '<small class="from">Dès </small>' : ""}${fcfa(prix === undefined ? p.prix : prix)}${p.ancien ? `<s>${fcfa(p.ancien)}</s>` : ""}`;
 const catName = (id) => (CATEGORIES.find((c) => c.id === id) || {}).nom || id;
 
 /* ---------- Messages WhatsApp ---------- */
-const msgProduct = (p, opt) => `Bonjour ${CONFIG.boutique} 👋\nJe souhaite commander :\n• ${p.nom}${opt ? " (" + opt + ")" : ""} — ${fcfa(p.prix)}\n\nMerci de me confirmer la disponibilité et la livraison.`;
+const msgProduct = (p, opt, prix) => `Bonjour ${CONFIG.boutique} 👋\nJe souhaite commander :\n• ${p.nom}${opt ? " (" + opt + ")" : ""} — ${fcfa(prix === undefined ? p.prix : prix)}\n\nMerci de me confirmer la disponibilité et la livraison.`;
 const msgGeneral = `Bonjour ${CONFIG.boutique} 👋\nJe voudrais passer commande / avoir des conseils. Pouvez-vous m'aider ?`;
 
 /* Liens WhatsApp génériques : <a data-wa="message"> ou <a data-wa> */
@@ -58,15 +64,16 @@ const Cart = {
   items: [],
   load() { try { this.items = JSON.parse(localStorage.getItem("mb_cart") || "[]").filter((i) => PRODUCTS.some((p) => p.id === i.id)); } catch (e) { this.items = []; } },
   save() { try { localStorage.setItem("mb_cart", JSON.stringify(this.items)); } catch (e) { /* stockage indisponible */ } },
-  add(id, opt) {
+  add(id, opt, prix) {
     const it = this.items.find((i) => i.id === id && i.opt === (opt || ""));
-    if (it) it.qty += 1; else this.items.push({ id, opt: opt || "", qty: 1 });
+    if (it) it.qty += 1; else this.items.push({ id, opt: opt || "", qty: 1, prix: prix === undefined ? PRODUCTS.find((p) => p.id === id).prix : prix });
     this.save(); render();
   },
   change(idx, d) { const it = this.items[idx]; if (!it) return; it.qty += d; if (it.qty <= 0) this.items.splice(idx, 1); this.save(); render(); },
   remove(idx) { this.items.splice(idx, 1); this.save(); render(); },
   count() { return this.items.reduce((n, i) => n + i.qty, 0); },
-  total() { return this.items.reduce((s, i) => s + i.qty * PRODUCTS.find((p) => p.id === i.id).prix, 0); }
+  unit(i) { return i.prix === undefined ? PRODUCTS.find((p) => p.id === i.id).prix : i.prix; },
+  total() { return this.items.reduce((s, i) => s + i.qty * this.unit(i), 0); }
 };
 
 function toast(text) {
@@ -86,7 +93,7 @@ function render() {
   foot.hidden = false;
   box.innerHTML = Cart.items.map((it, i) => {
     const p = PRODUCTS.find((x) => x.id === it.id);
-    return `<div class="ci"><div class="ci-media">${visual(p)}</div><div><b>${esc(p.nom)}</b>${it.opt ? `<small>${esc(it.opt)}</small><br>` : ""}<small>${fcfa(p.prix)}</small>
+    return `<div class="ci"><div class="ci-media">${visual(p)}</div><div><b>${esc(p.nom)}</b>${it.opt ? `<small>${esc(it.opt)}</small><br>` : ""}<small>${fcfa(Cart.unit(it))}</small>
       <div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="Moins">−</button><span aria-live="polite">${it.qty}</span><button type="button" data-q="${i}" data-d="1" aria-label="Plus">+</button></div></div>
       <button type="button" class="ci-rm" data-rm="${i}">Retirer</button></div>`;
   }).join("");
@@ -94,7 +101,7 @@ function render() {
 }
 
 function cartMessage() {
-  const lines = Cart.items.map((it) => { const p = PRODUCTS.find((x) => x.id === it.id); return `• ${it.qty} × ${p.nom}${it.opt ? " (" + it.opt + ")" : ""} — ${fcfa(p.prix * it.qty)}`; });
+  const lines = Cart.items.map((it) => { const p = PRODUCTS.find((x) => x.id === it.id); return `• ${it.qty} × ${p.nom}${it.opt ? " (" + it.opt + ")" : ""} — ${fcfa(Cart.unit(it) * it.qty)}`; });
   const nom = ($("#cart-name") || {}).value || "", lieu = ($("#cart-city") || {}).value || "";
   let t = `Bonjour ${CONFIG.boutique} 👋\nJe souhaite passer commande :\n\n${lines.join("\n")}\n\nTotal : ${fcfa(Cart.total())}`;
   if (nom.trim()) t += `\n\n👤 Nom : ${nom.trim()}`;
@@ -125,7 +132,7 @@ function card(p) {
     <button type="button" class="p-media" data-view="${p.id}" aria-label="Voir ${esc(p.nom)}">${visual(p)}${badge}</button>
     <div class="p-body"><span class="p-cat">${esc(catName(p.cat))}</span>
       <h3 class="p-name"><button type="button" data-view="${p.id}">${esc(p.nom)}</button></h3>
-      <div class="p-price">${fcfa(p.prix)}${p.ancien ? `<s>${fcfa(p.ancien)}</s>` : ""}</div>
+      <div class="p-price">${priceHtml(p)}</div>
       <div class="p-actions"><a class="btn btn-wa" data-wa-product="${p.id}" href="#">${ICON_WA} Commander</a>
         <button type="button" class="btn btn-icon" data-add="${p.id}" aria-label="Ajouter ${esc(p.nom)} au panier">🛍️</button></div></div></article>`;
 }
@@ -136,26 +143,38 @@ function mountGrid(sel, list) {
   $$("[data-wa-product]", el).forEach((a) => {
     const p = PRODUCTS.find((x) => x.id === a.dataset.waProduct);
     a.href = waLink(msgProduct(p)); a.target = "_blank"; a.rel = "noopener";
-    if (p.options) { a.removeAttribute("target"); a.addEventListener("click", (e) => { e.preventDefault(); openQuick(p.id); }); }
+    if (groups(p).length) { a.removeAttribute("target"); a.addEventListener("click", (e) => { e.preventDefault(); openQuick(p.id); }); }
   });
 }
 
 function openQuick(id) {
   const p = PRODUCTS.find((x) => x.id === id), dlg = $("#quick"); if (!p || !dlg) return;
-  let opt = "";
-  const optHtml = p.options ? `<div class="q-opt"><label>${esc(p.options.label)} *</label><div class="opts">${p.options.valeurs.map((v) => `<button type="button" aria-pressed="false" data-opt="${esc(v)}">${esc(v)}</button>`).join("")}</div></div>` : "";
+  const gs = groups(p), chosen = gs.map(() => null), pics = photos(p);
+  const optHtml = gs.map((g, gi) => `<div class="q-opt"><label>${esc(g.label)} *</label><div class="opts">${g.valeurs.map((x, vi) => `<button type="button" aria-pressed="false" data-g="${gi}" data-vi="${vi}">${esc(x.v)}${x.prix ? ` · ${fcfa(x.prix)}` : ""}</button>`).join("")}</div></div>`).join("");
+  const thumbs = pics.length > 1 ? `<div class="q-thumbs">${pics.map((src, i) => `<button type="button" data-pic="${i}" aria-label="Photo ${i + 1}" aria-pressed="${i === 0}">${img(src, p.nom)}</button>`).join("")}</div>` : "";
   $("#quick-body").innerHTML = `<button type="button" class="x" data-close aria-label="Fermer">×</button>
     <span class="p-cat">${esc(catName(p.cat))}</span><h2>${esc(p.nom)}</h2>
-    <div class="q-price">${fcfa(p.prix)}${p.ancien ? `<s>${fcfa(p.ancien)}</s>` : ""}</div><p>${esc(p.desc)}</p>${optHtml}
-    <p class="hint" id="q-err" style="color:#c0392b;text-align:left" hidden>Choisissez ${p.options ? esc(p.options.label.toLowerCase()) : "une option"} pour continuer.</p>
+    <div class="q-price" id="q-price">${priceHtml(p)}</div><p>${esc(p.desc)}</p>${optHtml}
+    <p class="hint" id="q-err" style="color:#c0392b;text-align:left" hidden>Choisissez ${gs.map((g) => esc(g.label.toLowerCase())).join(" et ") || "une option"} pour continuer.</p>
     <a class="btn btn-wa btn-block" id="q-wa" href="#">${ICON_WA} Commander sur WhatsApp</a>
     <button type="button" class="btn btn-line btn-block" id="q-add">🛍️ Ajouter au panier</button>
     <p class="hint">Réponse rapide sur WhatsApp · disponibilité confirmée avec vous</p>`;
-  $("#quick-media").innerHTML = visual(p);
-  const need = () => { if (p.options && !opt) { $("#q-err").hidden = false; return true; } return false; };
-  $$(".opts button", dlg).forEach((b) => b.addEventListener("click", () => { opt = b.dataset.opt; $$(".opts button", dlg).forEach((x) => x.setAttribute("aria-pressed", String(x === b))); $("#q-err").hidden = true; }));
-  $("#q-wa").addEventListener("click", (e) => { e.preventDefault(); if (need()) return; window.open(waLink(msgProduct(p, opt)), "_blank", "noopener"); });
-  $("#q-add").addEventListener("click", () => { if (need()) return; Cart.add(p.id, opt); toast("Ajouté au panier ✓"); dlg.close(); });
+  $("#quick-media").innerHTML = `<div class="q-main" id="q-main">${visual(p)}</div>${thumbs}`;
+  const optText = () => chosen.map((c, gi) => (c ? gs[gi].valeurs[c.vi].v : "")).filter(Boolean).join(" · ");
+  const unit = () => { const c = chosen.map((c, gi) => (c ? gs[gi].valeurs[c.vi].prix : 0)).filter(Boolean); return c.length ? c[c.length - 1] : p.prix; };
+  const need = () => { if (chosen.some((c) => !c)) { $("#q-err").hidden = false; return true; } return false; };
+  $$(".opts button", dlg).forEach((b) => b.addEventListener("click", () => {
+    const gi = +b.dataset.g; chosen[gi] = { vi: +b.dataset.vi };
+    $$(`.opts button[data-g="${gi}"]`, dlg).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    $("#q-err").hidden = true;
+    if (hasVariants(p)) $("#q-price").innerHTML = priceHtml(p, unit());
+  }));
+  $$("[data-pic]", dlg).forEach((b) => b.addEventListener("click", () => {
+    $("#q-main").innerHTML = img(pics[+b.dataset.pic], p.nom);
+    $$("[data-pic]", dlg).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  }));
+  $("#q-wa").addEventListener("click", (e) => { e.preventDefault(); if (need()) return; window.open(waLink(msgProduct(p, optText(), unit())), "_blank", "noopener"); });
+  $("#q-add").addEventListener("click", () => { if (need()) return; Cart.add(p.id, optText(), unit()); toast("Ajouté au panier ✓"); dlg.close(); });
   $("[data-close]", dlg).addEventListener("click", () => dlg.close());
   dlg.showModal();
 }
@@ -166,7 +185,7 @@ function initProductEvents() {
     if (v) openQuick(v.dataset.view);
     if (a) {
       const p = PRODUCTS.find((x) => x.id === a.dataset.add);
-      if (p.options) openQuick(p.id); else { Cart.add(p.id, ""); toast("Ajouté au panier ✓"); }
+      if (groups(p).length) openQuick(p.id); else { Cart.add(p.id, ""); toast("Ajouté au panier ✓"); }
     }
   });
   const q = $("#quick"); if (q) q.addEventListener("click", (e) => { if (e.target === q) q.close(); });
@@ -176,9 +195,9 @@ function initProductEvents() {
 function initHome() {
   const cats = $("#home-cats");
   if (cats) cats.innerHTML = CATEGORIES.map((c, i) => `<a class="cat-tile reveal" style="--d:${i * .06}s" href="catalogue.html#${c.id}"><span class="art" style="background:hsl(${c.hue} 40% 24%)">${art(c.type, c.hue, "gold").replace(/<rect width="200"[^>]*\/>|<circle cx="100" cy="100" r="82"[^>]*\/>|<circle cx="160"[^>]*\/>/g, "")}</span><h3>${c.nom}</h3><span>${c.desc}</span></a>`).join("");
-  [["#hc1", "bague-solitaire"], ["#hc2", "montre-classique"], ["#hc3", "parfum-femme"]].forEach(([sel, id]) => {
+  [["#hc1", "bague-solitaire"], ["#hc2", "24k-homme"], ["#hc3", "matelot-bleu"]].forEach(([sel, id]) => {
     const el = $(sel), p = PRODUCTS.find((x) => x.id === id);
-    if (el && p) el.innerHTML = `${art(p.type, p.hue, p.metal)}<b>${esc(p.nom)}</b><span>${fcfa(p.prix)}</span>`;
+    if (el && p) el.innerHTML = `${visual(p)}<b>${esc(p.nom)}</b><span>${fcfa(p.prix)}</span>`;
   });
   mountGrid("#home-products", PRODUCTS.filter((p) => p.vedette).slice(0, 8));
 }

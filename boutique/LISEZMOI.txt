@@ -9,7 +9,7 @@ Fichiers : styles.css, main.js (bloc CONFIG en haut), products.js (catalogue), a
 METTRE À JOUR LE CATALOGUE  -> products.js
 - ATTENTION : les produits et prix actuels sont des EXEMPLES à remplacer par votre vrai stock.
 - Un produit = un bloc { id, cat, nom, prix, type, hue, desc ... }. Copiez-collez un bloc pour en ajouter.
-- Vraie photo : déposez-la dans assets/ et ajoutez  image: "assets/ma-photo.jpg"  (format carré conseillé, 800x800).
+- Vraie photo : déposez-la dans assets/produits/ et ajoutez  image: "assets/produits/ma-photo.jpg"  (ou images: [ "a.jpg", "b.jpg" ] pour plusieurs vues)  (format carré conseillé, 800x800).
   Sans photo, un visuel illustré de remplacement s'affiche.
 - ancien: 10000  -> affiche un prix barré + l'étiquette "Promo".  vedette: true -> visible sur l'accueil.
 
