@@ -1,6 +1,7 @@
 /* ==========================================================
    MAKAHO BOUTIQUE — catalogue produits
-   ⚠ PRODUITS ET PRIX D'EXEMPLE : remplacez-les par votre vrai stock.
+   Ce fichier ne contient que de vrais produits (avec photo). Les catégories sans produit
+   (ex. Bijoux, Accessoires) sont masquées automatiquement jusqu'à l'ajout d'un premier produit.
    Pour ajouter un produit : copiez un bloc { ... }, changez id (unique), nom, prix, etc.
    - cat      : bijoux | parfums | deodorants | montres | accessoires
    - type     : forme du visuel de remplacement (ring, necklace, bracelet, earrings, perfume,
@@ -17,23 +18,13 @@
    ========================================================== */
 const CATEGORIES = [
   { id: "bijoux",      nom: "Bijoux",      type: "necklace",  hue: 38,  desc: "Bagues, colliers, bracelets" },
-  { id: "parfums",     nom: "Parfums",     type: "perfume",   hue: 265, desc: "Eaux de parfum & brumes" },
+  { id: "parfums",     nom: "Parfums",     type: "perfume",   hue: 265, desc: "Eaux de parfum" },
   { id: "deodorants",  nom: "Déodorants",  type: "deodorant", hue: 190, desc: "Fraîcheur toute la journée" },
-  { id: "montres",     nom: "Montres",     type: "watch",     hue: 215, desc: "Classiques & tendance" },
+  { id: "montres",     nom: "Montres",     type: "watch",     hue: 215, desc: "Casio, Poedagar…" },
   { id: "accessoires", nom: "Accessoires", type: "sunglasses",hue: 12,  desc: "Lunettes, sacs, ceintures" }
 ];
 
 const PRODUCTS = [
-  { id: "bague-solitaire", cat: "bijoux", nom: "Bague solitaire dorée", prix: 12500, type: "ring", hue: 38, metal: "gold", badge: "Best-seller", vedette: true,
-    desc: "Bague en acier doré avec pierre brillante. Ne ternit pas, élégante au quotidien comme en soirée.",
-    options: { label: "Taille", valeurs: ["50", "52", "54", "56", "58"] } },
-  { id: "collier-pendentif", cat: "bijoux", nom: "Collier chaîne & pendentif", prix: 15000, type: "necklace", hue: 340, metal: "gold", vedette: true,
-    desc: "Chaîne fine dorée avec pendentif délicat. Se porte seul ou en superposition." },
-  { id: "bracelet-jonc", cat: "bijoux", nom: "Bracelet jonc ciselé", prix: 9000, type: "bracelet", hue: 28, metal: "gold",
-    desc: "Jonc ciselé finition dorée, léger et confortable. Un classique à offrir." },
-  { id: "creoles", cat: "bijoux", nom: "Boucles d'oreilles créoles", prix: 7500, ancien: 10000, type: "earrings", hue: 20, metal: "gold",
-    desc: "Créoles dorées légères, idéales pour toutes les occasions." },
-
   { id: "matelot-bleu", cat: "parfums", marque: "Matelot", nom: "Eau de parfum « Matelot » (bleu)", prix: 4000, type: "perfume", hue: 225, metal: "gold", badge: "Best-seller", vedette: true,
     images: ["assets/produits/matelot-bleu-1.jpg", "assets/produits/matelot-bleu-2.jpg"],
     desc: "Flacon bleu nuit à l'ancre marine, livré avec sa pochette rayée façon marin. Une fragrance fraîche et distinguée, idéale en cadeau.",
@@ -51,7 +42,7 @@ const PRODUCTS = [
   { id: "24k-homme", cat: "parfums", marque: "24K", nom: "Eau de parfum « 24K Homme »", prix: 5000, type: "perfume", hue: 220, metal: "gold", vedette: true,
     image: "assets/produits/24k-homme.jpg",
     desc: "Flacon noir mat et or, coffret noir et or. Un parfum masculin affirmé, à offrir ou à s'offrir. Format 100 ml." },
-  { id: "yara", cat: "parfums", marque: "Lattafa", nom: "Lattafa « Yara » (eau de parfum)", prix: 10000, type: "perfume", hue: 340, metal: "silver", badge: "Best-seller",
+  { id: "yara", cat: "parfums", marque: "Lattafa", nom: "Lattafa « Yara » (eau de parfum)", prix: 10000, type: "perfume", hue: 340, vedette: true, metal: "silver", badge: "Best-seller",
     image: "assets/produits/yara.jpg",
     desc: "Flacon rose poudré aux reflets argentés, coffret floral assorti. Un parfum féminin doux et délicat.",
     options: [{ label: "Volume", valeurs: [{ v: "50 ml", prix: 10000 }, { v: "100 ml", prix: 20000 }] }] },
@@ -97,7 +88,7 @@ const PRODUCTS = [
   { id: "lattafa-petra-bleu", cat: "parfums", marque: "Lattafa", nom: "Lattafa « Petra » bleu (eau de parfum)", prix: 25000, type: "perfume", hue: 220, metal: "gold",
     image: "assets/produits/lattafa-petra-bleu.jpg",
     desc: "Eau de parfum Lattafa, flacon doré au bouchon blanc, coffret à motifs bleus façon porcelaine. Format 100 ml." },
-  { id: "lattafa-petra-viola", cat: "parfums", marque: "Lattafa", nom: "Lattafa « Petra Viola » (eau de parfum)", prix: 25000, type: "perfume", hue: 320, metal: "gold",
+  { id: "lattafa-petra-viola", cat: "parfums", marque: "Lattafa", nom: "Lattafa « Petra Viola » (eau de parfum)", prix: 25000, type: "perfume", hue: 320, vedette: true, metal: "gold",
     image: "assets/produits/lattafa-petra-viola.jpg",
     desc: "Eau de parfum Lattafa, flacon rose ciselé au bouchon blanc, coffret à motifs floraux violets. Format 100 ml." },
   { id: "rose-noir", cat: "parfums", nom: "Eau de parfum « Rose Noir »", prix: 15000, type: "perfume", hue: 25, metal: "gold",
@@ -107,13 +98,6 @@ const PRODUCTS = [
     image: "assets/produits/kaly.jpg",
     desc: "Eau de parfum KALY, flacon facetté au bouchon cristal, 4 senteurs au choix. Format 50 ml.",
     options: [{ label: "Senteur", valeurs: ["Glory Days", "Lovefest Burning Cherry", "Silent Ways", "Libre Intense"] }] },
-  { id: "brume", cat: "parfums", nom: "Brume parfumée corps & cheveux", prix: 12000, type: "perfume", hue: 160, metal: "silver",
-    desc: "Brume légère et fraîche pour parfumer la journée. Format pratique.",
-    options: { label: "Senteur", valeurs: ["Vanille", "Fruits rouges", "Fleur blanche"] } },
-  { id: "coffret-duo", cat: "parfums", nom: "Coffret duo parfum + déodorant", prix: 45000, type: "perfume", hue: 45, metal: "gold", badge: "Nouveau",
-    desc: "Le coffret cadeau idéal : un parfum et son déodorant assorti, joliment emballés.",
-    options: { label: "Pour", valeurs: ["Lui", "Elle"] } },
-
   { id: "balea-golden-moon", cat: "deodorants", marque: "Balea", nom: "Balea « Golden Moon » — parfum déodorant", prix: 3000, type: "deodorant", hue: 280, metal: "silver",
     image: "assets/produits/balea-golden-moon.jpg",
     desc: "Déodorant parfumé en spray, sans aluminium, protection 24 h, senteur orientale longue durée." },
@@ -123,37 +107,10 @@ const PRODUCTS = [
   { id: "balea-extra-dry", cat: "deodorants", marque: "Balea", nom: "Balea « Extra Dry » — anti-transpirant", prix: 3000, type: "deodorant", hue: 330, metal: "silver",
     image: "assets/produits/balea-extra-dry.jpg",
     desc: "Anti-transpirant en spray, protection 48 h, sans alcool, parfum longue tenue." },
-  { id: "deo-rollon", cat: "deodorants", nom: "Déodorant roll-on homme", prix: 4500, type: "deodorant", hue: 205, metal: "silver",
-    desc: "Protection 48 h, sans traces blanches, séchage rapide." },
-  { id: "deo-spray", cat: "deodorants", nom: "Déodorant spray femme", prix: 3500, type: "deodorant", hue: 330, metal: "silver",
-    desc: "Fraîcheur florale et douceur, application légère." },
-  { id: "deo-stick", cat: "deodorants", nom: "Déodorant stick anti-transpirant", prix: 5000, type: "deodorant", hue: 170, metal: "silver",
-    desc: "Stick efficace contre la transpiration, convient aux peaux sensibles." },
-  { id: "deo-pack", cat: "deodorants", nom: "Pack 3 déodorants", prix: 11000, ancien: 13000, type: "deodorant", hue: 190, metal: "silver",
-    desc: "Trois déodorants au prix de l'offre : de quoi tenir plusieurs mois." },
-
-  { id: "casio-dore", cat: "montres", marque: "Casio", nom: "Casio — montre dorée cadran noir", prix: 15000, type: "watch", hue: 45, metal: "gold",
+  { id: "casio-dore", cat: "montres", marque: "Casio", nom: "Casio — montre dorée cadran noir", prix: 15000, type: "watch", hue: 45, vedette: true, metal: "gold",
     image: "assets/produits/casio-dore.jpg",
     desc: "Montre Casio au boîtier carré doré, cadran noir avec index dorés et date, bracelet doré. Livrée dans son coffret." },
   { id: "poedagar-nautilus", cat: "montres", marque: "Poedagar", nom: "Poedagar « Nautilus » — montre acier cadran vert", prix: 25000, type: "watch", hue: 150, metal: "silver", vedette: true,
     image: "assets/produits/poedagar-nautilus.jpg",
-    desc: "Montre Poedagar en acier, boîtier carré arrondi, cadran vert dégradé et date, bracelet acier." },
-  { id: "montre-classique", cat: "montres", nom: "Montre classique cadran noir", prix: 35000, type: "watch", hue: 222, metal: "gold", badge: "Best-seller",
-    desc: "Boîtier doré, cadran noir, bracelet soigné. L'allure d'une montre de luxe à portée de main." ,
-    options: { label: "Bracelet", valeurs: ["Cuir noir", "Cuir marron", "Métal doré"] } },
-  { id: "montre-femme", cat: "montres", nom: "Montre femme dorée", prix: 32000, type: "watch", hue: 30, metal: "gold",
-    desc: "Fine, dorée, élégante. Cadran lumineux et bracelet maille." },
-  { id: "montre-sport", cat: "montres", nom: "Montre sport digitale", prix: 18000, type: "watch", hue: 150, metal: "silver",
-    desc: "Résistante, légère, avec chronomètre et rétroéclairage." },
-  { id: "montre-couple", cat: "montres", nom: "Duo de montres couple", prix: 55000, ancien: 65000, type: "watch", hue: 350, metal: "gold",
-    desc: "Deux montres assorties, lui et elle, présentées dans un coffret cadeau." },
-
-  { id: "lunettes", cat: "accessoires", nom: "Lunettes de soleil tendance", prix: 8000, type: "sunglasses", hue: 15, metal: "gold", vedette: true,
-    desc: "Verres teintés protection UV, monture légère et stylée." },
-  { id: "sac", cat: "accessoires", nom: "Sac à main chic", prix: 22000, type: "bag", hue: 8, metal: "gold",
-    desc: "Sac à main structuré, spacieux et facile à assortir.",
-    options: { label: "Couleur", valeurs: ["Noir", "Camel", "Bordeaux"] } },
-  { id: "ceinture", cat: "accessoires", nom: "Ceinture en cuir", prix: 10000, type: "belt", hue: 25, metal: "gold",
-    desc: "Ceinture cuir avec boucle dorée, finition soignée.",
-    options: { label: "Taille", valeurs: ["S", "M", "L", "XL"] } }
+    desc: "Montre Poedagar en acier, boîtier carré arrondi, cadran vert dégradé et date, bracelet acier." }
 ];

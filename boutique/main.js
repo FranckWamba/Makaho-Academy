@@ -45,6 +45,8 @@ const visual = (p) => photos(p).length ? img(photos(p)[0], p.nom) : art(p.type, 
 const groups = (p) => (!p.options ? [] : (Array.isArray(p.options) ? p.options : [p.options]).map((g) => ({ label: g.label, valeurs: g.valeurs.map((x) => (typeof x === "string" ? { v: x } : x)) })));
 const hasVariants = (p) => groups(p).some((g) => g.valeurs.some((x) => x.prix));
 const priceHtml = (p, prix) => `${hasVariants(p) && prix === undefined ? '<small class="from">Dès </small>' : ""}${fcfa(prix === undefined ? p.prix : prix)}${p.ancien ? `<s>${fcfa(p.ancien)}</s>` : ""}`;
+/* Catégories qui ont au moins un produit (les autres sont masquées partout) */
+const activeCats = () => CATEGORIES.filter((c) => PRODUCTS.some((p) => p.cat === c.id));
 const catName = (id) => (CATEGORIES.find((c) => c.id === id) || {}).nom || id;
 
 /* ---------- Messages WhatsApp ---------- */
@@ -194,8 +196,8 @@ function initProductEvents() {
 /* ---------- Page d'accueil ---------- */
 function initHome() {
   const cats = $("#home-cats");
-  if (cats) cats.innerHTML = CATEGORIES.map((c, i) => `<a class="cat-tile reveal" style="--d:${i * .06}s" href="catalogue.html#${c.id}"><span class="art" style="background:hsl(${c.hue} 40% 24%)">${art(c.type, c.hue, "gold").replace(/<rect width="200"[^>]*\/>|<circle cx="100" cy="100" r="82"[^>]*\/>|<circle cx="160"[^>]*\/>/g, "")}</span><h3>${c.nom}</h3><span>${c.desc}</span></a>`).join("");
-  [["#hc1", "bague-solitaire"], ["#hc2", "24k-homme"], ["#hc3", "matelot-bleu"]].forEach(([sel, id]) => {
+  if (cats) cats.innerHTML = activeCats().map((c, i) => `<a class="cat-tile reveal" style="--d:${i * .06}s" href="catalogue.html#${c.id}"><span class="art" style="background:hsl(${c.hue} 40% 24%)">${art(c.type, c.hue, "gold").replace(/<rect width="200"[^>]*\/>|<circle cx="100" cy="100" r="82"[^>]*\/>|<circle cx="160"[^>]*\/>/g, "")}</span><h3>${c.nom}</h3><span>${c.desc}</span></a>`).join("");
+  [["#hc1", "lattafa-petra-viola"], ["#hc2", "24k-homme"], ["#hc3", "matelot-bleu"]].forEach(([sel, id]) => {
     const el = $(sel), p = PRODUCTS.find((x) => x.id === id);
     if (el && p) el.innerHTML = `${visual(p)}<b>${esc(p.nom)}</b><span>${fcfa(p.prix)}</span>`;
   });
@@ -207,7 +209,7 @@ function initCatalogue() {
   const grid = $("#catalogue"); if (!grid) return;
   mountGrid("#catalogue", PRODUCTS);
   const chips = $("#chips");
-  chips.innerHTML = [`<button type="button" class="chip" data-f="all" aria-pressed="true">Tout</button>`].concat(CATEGORIES.map((c) => `<button type="button" class="chip" data-f="${c.id}" aria-pressed="false">${c.nom}</button>`)).join("");
+  chips.innerHTML = [`<button type="button" class="chip" data-f="all" aria-pressed="true">Tout</button>`].concat(activeCats().map((c) => `<button type="button" class="chip" data-f="${c.id}" aria-pressed="false">${c.nom}</button>`)).join("");
   const search = $("#search"), sort = $("#sort"), count = $("#count"), empty = $("#empty"), brandSel = $("#brand"), priceSel = $("#price");
   let active = "all";
   const PRICES = { all: null, "0-5000": [0, 5000], "5000-10000": [5000, 10000], "10000-25000": [10000, 25000], "25000-": [25000, Infinity] };
@@ -248,7 +250,7 @@ function initCatalogue() {
   [search].forEach((el) => el.addEventListener("input", apply));
   [sort, brandSel, priceSel].forEach((el) => el.addEventListener("change", apply));
   $("#reset").addEventListener("click", () => { search.value = ""; sort.value = "def"; priceSel.value = "all"; brandSel.value = "all"; setF("all"); });
-  const fromHash = () => { const h = location.hash.slice(1); return CATEGORIES.some((c) => c.id === h) ? h : "all"; };
+  const fromHash = () => { const h = location.hash.slice(1); return activeCats().some((c) => c.id === h) ? h : "all"; };
   setF(fromHash()); window.addEventListener("hashchange", () => setF(fromHash()));
 }
 
@@ -267,6 +269,10 @@ function initReveal() {
   };
   run();
 }
+function initCatLinks() {
+  const on = new Set(activeCats().map((c) => c.id));
+  $$("[data-cat-link]").forEach((li) => { li.hidden = !on.has(li.dataset.catLink); });
+}
 function initSocial() {
   $$("[data-social]").forEach((a) => { const u = CONFIG.reseaux[a.dataset.social]; if (u && u !== "#") { a.href = u; a.target = "_blank"; a.rel = "noopener"; } else { a.parentElement.hidden = true; } });
   $$("[data-academy]").forEach((a) => { a.href = CONFIG.academyUrl; });
@@ -274,5 +280,5 @@ function initSocial() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initNav(); initCart(); initProductEvents(); initHome(); initCatalogue(); initWaLinks(); initSocial(); initReveal();
+  initNav(); initCart(); initProductEvents(); initHome(); initCatalogue(); initWaLinks(); initCatLinks(); initSocial(); initReveal();
 });
