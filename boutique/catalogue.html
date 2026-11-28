@@ -37,6 +37,8 @@
   <div class="chips" id="chips" role="group" aria-label="Catégories"></div>
   <div class="tools">
     <label class="sr-only" for="search">Rechercher</label><input class="field" id="search" type="search" placeholder="🔎 Rechercher…" style="width:190px">
+    <span class="tool-brand"><label class="sr-only" for="brand">Marque</label><select class="field" id="brand"><option value="all">Toutes les marques</option></select></span>
+    <label class="sr-only" for="price">Prix</label><select class="field" id="price"><option value="all">Tous les prix</option><option value="0-5000">Jusqu'à 5 000 FCFA</option><option value="5000-10000">5 000 – 10 000 FCFA</option><option value="10000-25000">10 000 – 25 000 FCFA</option><option value="25000-">Plus de 25 000 FCFA</option></select>
     <label class="sr-only" for="sort">Trier</label><select class="field" id="sort"><option value="def">Pertinence</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select>
     <span class="count" id="count" aria-live="polite"></span>
   </div>

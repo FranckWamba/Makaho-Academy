@@ -128,7 +128,7 @@ function initCart() {
 /* ---------- Cartes produit & fiche rapide ---------- */
 function card(p) {
   const badge = p.ancien ? '<span class="p-badge promo">Promo</span>' : (p.badge ? `<span class="p-badge">${esc(p.badge)}</span>` : "");
-  return `<article class="product reveal" data-cat="${p.cat}" data-name="${esc(norm(p.nom + " " + p.desc + " " + catName(p.cat)))}" data-price="${p.prix}">
+  return `<article class="product reveal" data-cat="${p.cat}" data-name="${esc(norm(p.nom + " " + p.desc + " " + catName(p.cat) + " " + (p.marque || "")))}" data-brand="${esc(p.marque || "Autres")}" data-price="${p.prix}">
     <button type="button" class="p-media" data-view="${p.id}" aria-label="Voir ${esc(p.nom)}">${visual(p)}${badge}</button>
     <div class="p-body"><span class="p-cat">${esc(catName(p.cat))}</span>
       <h3 class="p-name"><button type="button" data-view="${p.id}">${esc(p.nom)}</button></h3>
@@ -208,13 +208,31 @@ function initCatalogue() {
   mountGrid("#catalogue", PRODUCTS);
   const chips = $("#chips");
   chips.innerHTML = [`<button type="button" class="chip" data-f="all" aria-pressed="true">Tout</button>`].concat(CATEGORIES.map((c) => `<button type="button" class="chip" data-f="${c.id}" aria-pressed="false">${c.nom}</button>`)).join("");
-  const search = $("#search"), sort = $("#sort"), count = $("#count"), empty = $("#empty");
+  const search = $("#search"), sort = $("#sort"), count = $("#count"), empty = $("#empty"), brandSel = $("#brand"), priceSel = $("#price");
   let active = "all";
+  const PRICES = { all: null, "0-5000": [0, 5000], "5000-10000": [5000, 10000], "10000-25000": [10000, 25000], "25000-": [25000, Infinity] };
+
+  /* La liste des marques suit la catégorie choisie */
+  const fillBrands = () => {
+    const keep = brandSel.value;
+    const counts = {};
+    PRODUCTS.filter((p) => active === "all" || p.cat === active).forEach((p) => { const k = p.marque || "Autres"; counts[k] = (counts[k] || 0) + 1; });
+    const names = Object.keys(counts).sort((x, y) => (x === "Autres") - (y === "Autres") || x.localeCompare(y, "fr"));
+    brandSel.innerHTML = `<option value="all">Toutes les marques</option>` + names.map((n) => `<option value="${esc(n)}">${esc(n)} (${counts[n]})</option>`).join("");
+    brandSel.value = names.includes(keep) ? keep : "all";
+    brandSel.closest(".tool-brand").hidden = names.length < 2;
+  };
+
   const apply = () => {
     const q = norm(search.value.trim()); let shown = 0;
+    const range = PRICES[priceSel.value], brand = brandSel.value;
     const cards = $$(".product", grid);
     cards.forEach((c) => {
-      const ok = (active === "all" || c.dataset.cat === active) && (!q || c.dataset.name.includes(q));
+      const pr = +c.dataset.price;
+      const ok = (active === "all" || c.dataset.cat === active)
+        && (brand === "all" || c.dataset.brand === brand)
+        && (!range || (pr > range[0] && pr <= range[1]))
+        && (!q || c.dataset.name.includes(q));
       c.classList.toggle("is-hidden", !ok); if (ok) shown++;
     });
     if (sort.value !== "def") {
@@ -225,10 +243,11 @@ function initCatalogue() {
     }
     count.textContent = `${shown} produit${shown > 1 ? "s" : ""}`; empty.hidden = shown !== 0;
   };
-  const setF = (f) => { active = f; $$(".chip", chips).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === f))); apply(); };
+  const setF = (f) => { active = f; $$(".chip", chips).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === f))); fillBrands(); apply(); };
   chips.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b) { setF(b.dataset.f); history.replaceState(null, "", b.dataset.f === "all" ? location.pathname : "#" + b.dataset.f); } });
-  search.addEventListener("input", apply); sort.addEventListener("change", apply);
-  $("#reset").addEventListener("click", () => { search.value = ""; sort.value = "def"; setF("all"); });
+  [search].forEach((el) => el.addEventListener("input", apply));
+  [sort, brandSel, priceSel].forEach((el) => el.addEventListener("change", apply));
+  $("#reset").addEventListener("click", () => { search.value = ""; sort.value = "def"; priceSel.value = "all"; brandSel.value = "all"; setF("all"); });
   const fromHash = () => { const h = location.hash.slice(1); return CATEGORIES.some((c) => c.id === h) ? h : "all"; };
   setF(fromHash()); window.addEventListener("hashchange", () => setF(fromHash()));
 }
