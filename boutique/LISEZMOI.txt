@@ -1,4 +1,4 @@
-MAKAHO BOUTIQUE - SITE E-COMMERCE (WhatsApp)
+MAKAHO SHOP - SITE E-COMMERCE (WhatsApp)
 =============================================
 Site 100 % statique (HTML/CSS/JS), sans base de données : chaque bouton "Commander" ouvre WhatsApp
 (+237 674 17 22 25) avec un message déjà rédigé. Le panier est conservé dans le navigateur du client.
@@ -16,8 +16,12 @@ METTRE À JOUR LE CATALOGUE  -> products.js
 RÉGLAGES -> main.js (bloc CONFIG) : numéro WhatsApp, nom de la boutique, liens réseaux sociaux.
 Numéros : WhatsApp / commandes +237 674 17 22 25 ; appels +237 696 67 30 09 (liens tel: dans le bandeau, les boutons et le pied de page).
 
-MISE EN LIGNE (cPanel)
-1. cPanel > Sous-domaines : créer boutique.makahogroup.com (dossier : boutique.makahogroup.com).
-2. Le fichier .cpanel.yml à la racine du dépôt copie le dossier boutique/ vers
-   /home/wafr9985/boutique.makahogroup.com/ lors du déploiement (Git Version Control > Deploy HEAD Commit).
-3. Activer le certificat SSL (AutoSSL) pour le sous-domaine.
+MISE EN LIGNE (cPanel) - https://shop.makahogroup.com
+1. cPanel > Domaines (ou Sous-domaines) : créer shop.makahogroup.com avec le dossier racine
+   shop.makahogroup.com (décocher "Share document root" si proposé).
+2. DNS : si le DNS de makahogroup.com n'est pas géré dans cPanel, ajouter un enregistrement A
+   "shop" vers l'adresse IP du serveur (la même que academy).
+3. SSL : cPanel > SSL/TLS Status > Run AutoSSL (inclut shop.makahogroup.com).
+4. Le fichier .cpanel.yml à la racine du dépôt copie le dossier boutique/ vers
+   /home/wafr9985/shop.makahogroup.com/ lors du déploiement
+   (Git Version Control > Manage > Update from Remote, puis Deploy HEAD Commit).

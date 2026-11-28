@@ -1,5 +1,5 @@
 /* ==========================================================
-   MAKAHO BOUTIQUE — catalogue produits
+   MAKAHO SHOP — catalogue produits
    Ce fichier ne contient que de vrais produits (avec photo). Les catégories sans produit
    (ex. Bijoux, Accessoires) sont masquées automatiquement jusqu'à l'ajout d'un premier produit.
    Pour ajouter un produit : copiez un bloc { ... }, changez id (unique), nom, prix, etc.

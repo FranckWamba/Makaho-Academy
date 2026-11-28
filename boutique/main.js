@@ -1,5 +1,5 @@
 /* ==========================================================
-   MAKAHO BOUTIQUE — main.js
+   MAKAHO SHOP — main.js
    Modifiez le bloc CONFIG ci-dessous ; les produits sont dans products.js
    ========================================================== */
 const CONFIG = {
@@ -7,7 +7,7 @@ const CONFIG = {
   whatsappDisplay: "+237 674 17 22 25",
   phone: "+237696673009",            // Numéro pour les appels
   phoneDisplay: "696 67 30 09",
-  boutique: "Makaho Boutique",       // Nom affiché dans les messages WhatsApp
+  boutique: "Makaho Shop",           // Nom affiché dans les messages WhatsApp
   academyUrl: "https://academy.makahogroup.com",
   reseaux: { TikTok: "#", Facebook: "#", Instagram: "#" } // Remplacez "#" par vos liens
 };
