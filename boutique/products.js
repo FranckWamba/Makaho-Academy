@@ -110,6 +110,16 @@ const PRODUCTS = [
   { id: "casio-dore", cat: "montres", marque: "Casio", nom: "Casio — montre dorée cadran noir", prix: 15000, type: "watch", hue: 45, vedette: true, metal: "gold",
     image: "assets/produits/casio-dore.jpg",
     desc: "Montre Casio au boîtier carré doré, cadran noir avec index dorés et date, bracelet doré. Livrée dans son coffret." },
+  { id: "montre-acier-bleu", cat: "montres", nom: "Montre classique acier — cadran bleu", prix: 25000, type: "watch", hue: 220, metal: "silver", badge: "Photo à venir",
+    /* Ajoutez votre propre photo :  image: "assets/produits/montre-acier-bleu.jpg"  (puis retirez le badge) */
+    desc: "Montre en acier au boîtier rond et à la lunette striée, cadran bleu avec date, bracelet acier." },
+  { id: "montre-octogonale", cat: "montres", nom: "Montre octogonale acier — cadran squelette", prix: 30000, type: "watch", hue: 20, metal: "silver", badge: "Photo à venir",
+    /* Ajoutez votre propre photo :  image: "assets/produits/montre-octogonale.jpg"  (puis retirez le badge) */
+    desc: "Montre en acier au boîtier octogonal et au cadran squelette ajouré, bracelet acier." },
+  { id: "montre-carree-cuir", cat: "montres", nom: "Montre carrée — bracelet cuir, cadran blanc", prix: 35000, type: "watch", hue: 215, metal: "silver", badge: "Photo à venir",
+    /* Ajoutez votre propre photo :  image: "assets/produits/montre-carree-cuir.jpg"  (puis retirez le badge) */
+    desc: "Montre au boîtier carré, cadran blanc à chiffres romains, bracelet cuir au choix.",
+    options: [{ label: "Bracelet", valeurs: ["Bleu nuit", "Gris", "Noir"] }] },
   { id: "poedagar-nautilus", cat: "montres", marque: "Poedagar", nom: "Poedagar « Nautilus » — montre acier cadran vert", prix: 25000, type: "watch", hue: 150, metal: "silver", vedette: true,
     image: "assets/produits/poedagar-nautilus.jpg",
     desc: "Montre Poedagar en acier, boîtier carré arrondi, cadran vert dégradé et date, bracelet acier." }
