@@ -1,0 +1,27 @@
+MAKAHO SHOP - SITE E-COMMERCE (WhatsApp)
+=============================================
+Site 100 % statique (HTML/CSS/JS), sans base de données : chaque bouton "Commander" ouvre WhatsApp
+(+237 674 17 22 25) avec un message déjà rédigé. Le panier est conservé dans le navigateur du client.
+
+Pages : index.html (accueil), catalogue.html (boutique + filtres), 404.html
+Fichiers : styles.css, main.js (bloc CONFIG en haut), products.js (catalogue), assets/
+
+METTRE À JOUR LE CATALOGUE  -> products.js
+- ATTENTION : les produits et prix actuels sont des EXEMPLES à remplacer par votre vrai stock.
+- Un produit = un bloc { id, cat, nom, prix, type, hue, desc ... }. Copiez-collez un bloc pour en ajouter.
+- Vraie photo : déposez-la dans assets/produits/ et ajoutez  image: "assets/produits/ma-photo.jpg"  (ou images: [ "a.jpg", "b.jpg" ] pour plusieurs vues)  (format carré conseillé, 800x800).
+  Sans photo, un visuel illustré de remplacement s'affiche.
+- ancien: 10000  -> affiche un prix barré + l'étiquette "Promo".  vedette: true -> visible sur l'accueil.
+
+RÉGLAGES -> main.js (bloc CONFIG) : numéro WhatsApp, nom de la boutique, liens réseaux sociaux.
+Numéros : WhatsApp / commandes +237 674 17 22 25 ; appels +237 696 67 30 09 (liens tel: dans le bandeau, les boutons et le pied de page).
+
+MISE EN LIGNE (cPanel) - https://shop.makahogroup.com
+1. cPanel > Domaines (ou Sous-domaines) : créer shop.makahogroup.com avec le dossier racine
+   shop.makahogroup.com (décocher "Share document root" si proposé).
+2. DNS : si le DNS de makahogroup.com n'est pas géré dans cPanel, ajouter un enregistrement A
+   "shop" vers l'adresse IP du serveur (la même que academy).
+3. SSL : cPanel > SSL/TLS Status > Run AutoSSL (inclut shop.makahogroup.com).
+4. Le fichier .cpanel.yml à la racine du dépôt copie le dossier boutique/ vers
+   /home/wafr9985/shop.makahogroup.com/ lors du déploiement
+   (Git Version Control > Manage > Update from Remote, puis Deploy HEAD Commit).
