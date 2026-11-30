@@ -4,6 +4,8 @@ ErrorDocument 404 /404.html
 # Redirection forcée vers HTTPS
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Ne pas rediriger les fichiers de validation AutoSSL / Let's Encrypt (sinon le certificat ne peut pas être délivré)
+  RewriteCond %{REQUEST_URI} !^/\.well-known/(acme-challenge|pki-validation)/ [NC]
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
