@@ -41,7 +41,11 @@ function art(type, hue = 38, metal = "gold") {
   return `<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="200" height="200" fill="${bg}"/><circle cx="100" cy="100" r="82" fill="${bg2}" opacity=".7"/><circle cx="160" cy="40" r="24" fill="#fff" opacity=".3"/>${shapes[type] || shapes.ring}</svg>`;
 }
 const photos = (p) => p.images && p.images.length ? p.images : (p.image ? [p.image] : []);
-const img = (src, alt) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+/* Photos : charge la version .webp (2 fois plus légère) si elle existe à côté du .jpg, sinon revient au .jpg */
+const webp = (src) => src.replace(/\.(jpe?g|png)$/i, ".webp");
+const img = (src, alt) => webp(src) === src
+  ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`
+  : `<img src="${esc(webp(src))}" data-fallback="${esc(src)}" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 const visual = (p) => photos(p).length ? img(photos(p)[0], p.nom) : art(p.type, p.hue, p.metal);
 /* Groupes d'options : accepte l'ancien format (objet) ou une liste de groupes ; une valeur peut être "texte" ou { v, prix } */
 const groups = (p) => (!p.options ? [] : (Array.isArray(p.options) ? p.options : [p.options]).map((g) => ({ label: g.label, valeurs: g.valeurs.map((x) => (typeof x === "string" ? { v: x } : x)) })));
