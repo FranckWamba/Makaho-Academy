@@ -20,6 +20,12 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 const ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A12 12 0 0 0 12 24c6.600 0 12-5.400 12-12 0-3.200-1.200-6.200-3.500-8.500Zm-8.500 18.500a10 10 0 0 1-5.100-1.400l-.4-.2-3.700 1 1-3.600-.2-.4A10 10 0 1 1 12 22Zm5.500-7.500c-.3-.2-1.800-.9-2-1-.3-.1-.5-.2-.7.2l-.9 1.100c-.2.200-.3.200-.6.100a8 8 0 0 1-4-3.500c-.3-.5.3-.5.9-1.500.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6a1.200 1.200 0 0 0-.9.400 3.800 3.800 0 0 0-1.200 2.800c0 1.700 1.200 3.300 1.400 3.500.2.200 2.400 3.700 5.800 5.100 2.100.9 2.900.9 4 .8.600-.1 1.800-.7 2-1.400.3-.7.3-1.300.2-1.400-.1-.1-.3-.2-.6-.4Z"/></svg>';
 
+/* ---------- Suivi Meta (pixel) : rien n'est envoyé tant que le visiteur n'a pas accepté ---------- */
+const CONSENT_KEY = "mb_consent";
+const getConsent = () => { try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; } };
+const track = (name, data) => { try { if (window.fbq) window.fbq("track", name, data || {}); } catch (e) { /* pixel bloqué */ } };
+const prodData = (p, prix) => ({ content_ids: [p.id], content_name: p.nom, content_type: "product", content_category: catName(p.cat), value: prix === undefined ? p.prix : prix, currency: "XAF" });
+
 /* ---------- Visuels de remplacement (SVG) tant qu'il n'y a pas de photo ---------- */
 function art(type, hue = 38, metal = "gold") {
   const bg = `hsl(${hue} 45% 91%)`, bg2 = `hsl(${hue} 50% 82%)`;
@@ -69,6 +75,7 @@ const Cart = {
   load() { try { this.items = JSON.parse(localStorage.getItem("mb_cart") || "[]").filter((i) => PRODUCTS.some((p) => p.id === i.id)); } catch (e) { this.items = []; } },
   save() { try { localStorage.setItem("mb_cart", JSON.stringify(this.items)); } catch (e) { /* stockage indisponible */ } },
   add(id, opt, prix) {
+    track("AddToCart", prodData(PRODUCTS.find((p) => p.id === id), prix));
     const it = this.items.find((i) => i.id === id && i.opt === (opt || ""));
     if (it) it.qty += 1; else this.items.push({ id, opt: opt || "", qty: 1, prix: prix === undefined ? PRODUCTS.find((p) => p.id === id).prix : prix });
     this.save(); render();
@@ -125,7 +132,11 @@ function initCart() {
     if (q) Cart.change(+q.dataset.q, +q.dataset.d);
     if (r) Cart.remove(+r.dataset.rm);
   });
-  $("#cart-order").addEventListener("click", () => { window.open(waLink(cartMessage()), "_blank", "noopener"); });
+  $("#cart-order").addEventListener("click", () => {
+    const d = { content_ids: Cart.items.map((i) => i.id), contents: Cart.items.map((i) => ({ id: i.id, quantity: i.qty })), content_type: "product", num_items: Cart.count(), value: Cart.total(), currency: "XAF" };
+    track("InitiateCheckout", d); track("Lead", { ...d, content_name: "Commande du panier" });
+    window.open(waLink(cartMessage()), "_blank", "noopener");
+  });
   Cart.open = open;
 }
 
@@ -153,6 +164,7 @@ function mountGrid(sel, list) {
 
 function openQuick(id) {
   const p = PRODUCTS.find((x) => x.id === id), dlg = $("#quick"); if (!p || !dlg) return;
+  track("ViewContent", prodData(p));
   const gs = groups(p), chosen = gs.map(() => null), pics = photos(p);
   const optHtml = gs.map((g, gi) => `<div class="q-opt"><label>${esc(g.label)} *</label><div class="opts">${g.valeurs.map((x, vi) => `<button type="button" aria-pressed="false" data-g="${gi}" data-vi="${vi}">${esc(x.v)}${x.prix ? ` · ${fcfa(x.prix)}` : ""}</button>`).join("")}</div></div>`).join("");
   const thumbs = pics.length > 1 ? `<div class="q-thumbs">${pics.map((src, i) => `<button type="button" data-pic="${i}" aria-label="Photo ${i + 1}" aria-pressed="${i === 0}">${img(src, p.nom)}</button>`).join("")}</div>` : "";
@@ -177,7 +189,7 @@ function openQuick(id) {
     $("#q-main").innerHTML = img(pics[+b.dataset.pic], p.nom);
     $$("[data-pic]", dlg).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
   }));
-  $("#q-wa").addEventListener("click", (e) => { e.preventDefault(); if (need()) return; window.open(waLink(msgProduct(p, optText(), unit())), "_blank", "noopener"); });
+  $("#q-wa").addEventListener("click", (e) => { e.preventDefault(); if (need()) return; track("Lead", prodData(p, unit())); window.open(waLink(msgProduct(p, optText(), unit())), "_blank", "noopener"); });
   $("#q-add").addEventListener("click", () => { if (need()) return; Cart.add(p.id, optText(), unit()); toast("Ajouté au panier ✓"); dlg.close(); });
   $("[data-close]", dlg).addEventListener("click", () => dlg.close());
   dlg.showModal();
@@ -185,6 +197,10 @@ function openQuick(id) {
 
 function initProductEvents() {
   document.addEventListener("click", (e) => {
+    const w = e.target.closest("[data-wa-product]");
+    if (w) { const wp = PRODUCTS.find((x) => x.id === w.dataset.waProduct); if (wp && !groups(wp).length) track("Lead", prodData(wp)); }
+    const c = e.target.closest('a[data-wa]:not([data-wa-product]), a[href^="tel:"]');
+    if (c) track("Contact", { content_name: (c.getAttribute("href") || "").startsWith("tel:") ? "appel" : "whatsapp", content_category: location.pathname.split("/").pop() || "index" });
     const v = e.target.closest("[data-view]"), a = e.target.closest("[data-add]");
     if (v) openQuick(v.dataset.view);
     if (a) {
@@ -250,6 +266,8 @@ function initCatalogue() {
   const setF = (f) => { active = f; $$(".chip", chips).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === f))); fillBrands(); apply(); };
   chips.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b) { setF(b.dataset.f); history.replaceState(null, "", b.dataset.f === "all" ? location.pathname : "#" + b.dataset.f); } });
   [search].forEach((el) => el.addEventListener("input", apply));
+  let searchTimer;
+  search.addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => { if (search.value.trim().length >= 3) track("Search", { search_string: search.value.trim() }); }, 1200); });
   [sort, brandSel, priceSel].forEach((el) => el.addEventListener("change", apply));
   $("#reset").addEventListener("click", () => { search.value = ""; sort.value = "def"; priceSel.value = "all"; brandSel.value = "all"; setF("all"); });
   const fromHash = () => { const h = location.hash.slice(1); return activeCats().some((c) => c.id === h) ? h : "all"; };
@@ -282,6 +300,27 @@ function initShare() {
     a.target = "_blank"; a.rel = "noopener";
   });
 }
+/* Bandeau de consentement + choix modifiable (page Mentions légales, pied de page) */
+function initConsent() {
+  const bar = $("#consent"), label = $("#consent-status");
+  const paint = () => { if (label) { const c = getConsent(); label.textContent = c === "granted" ? "Suivi accepté" : c === "denied" ? "Suivi refusé" : "Aucun choix enregistré"; } };
+  const set = (v) => {
+    try { localStorage.setItem(CONSENT_KEY, v); } catch (e) { /* stockage indisponible */ }
+    try { if (window.fbq) window.fbq("consent", v === "granted" ? "grant" : "revoke"); } catch (e) { /* pixel bloqué */ }
+    if (bar) bar.hidden = true; paint(); toast(v === "granted" ? "Merci, suivi accepté ✓" : "Suivi refusé ✓");
+  };
+  if (bar && !getConsent()) bar.hidden = false;
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-consent]"); if (b) set(b.dataset.consent);
+    if (e.target.closest("[data-open-consent]") && bar) bar.hidden = false;
+  });
+  paint();
+}
+/* Lecture d'un article : événement ViewContent */
+function initPageEvents() {
+  const h = $(".article h1");
+  if (h) track("ViewContent", { content_name: h.textContent.trim(), content_category: "Conseils", content_type: "article" });
+}
 function initSocial() {
   $$("[data-social]").forEach((a) => { const u = CONFIG.reseaux[a.dataset.social]; if (u && u !== "#") { a.href = u; a.target = "_blank"; a.rel = "noopener"; } else { a.parentElement.hidden = true; } });
   $$("[data-academy]").forEach((a) => { a.href = CONFIG.academyUrl; });
@@ -289,5 +328,5 @@ function initSocial() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initNav(); initCart(); initProductEvents(); initHome(); initCatalogue(); initWaLinks(); initShare(); initCatLinks(); initSocial(); initReveal();
+  initNav(); initCart(); initProductEvents(); initHome(); initCatalogue(); initWaLinks(); initShare(); initCatLinks(); initSocial(); initConsent(); initPageEvents(); initReveal();
 });

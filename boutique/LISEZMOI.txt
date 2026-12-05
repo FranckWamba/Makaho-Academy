@@ -27,3 +27,13 @@ MISE EN LIGNE (cPanel) - https://shop.makahogroup.com
 4. Le fichier .cpanel.yml à la racine du dépôt copie le dossier boutique/ vers
    /home/wafr9985/shop.makahogroup.com/ lors du déploiement
    (Git Version Control > Manage > Update from Remote, puis Deploy HEAD Commit).
+
+PIXEL META, CONSENTEMENT ET SUIVI DES ÉVÉNEMENTS
+- Pixel Meta (ID 1209246111662934) dans le <head> de toutes les pages (généré par tools/shop/build_shop.py).
+- Il n'envoie RIEN tant que le visiteur n'a pas cliqué sur « Accepter » (bandeau en bas de page, ou page
+  Mentions légales). Le choix est mémorisé dans le navigateur (mb_consent) et modifiable via « Gérer mes cookies ».
+- Événements suivis (main.js) : ViewContent (fiche produit, article), AddToCart, InitiateCheckout (clic sur
+  « Commander » du panier), Lead (commande envoyée sur WhatsApp), Contact (clic WhatsApp ou appel), Search.
+  Devise : XAF. Vérification : extension Chrome « Meta Pixel Helper » ou Gestionnaire d'événements > Tester les événements.
+- Page Mentions légales et confidentialité : mentions-legales.html. À COMPLÉTER : dénomination, forme juridique,
+  RCCM, NIU, adresse (zones surlignées) ; faire relire par un juriste si possible.

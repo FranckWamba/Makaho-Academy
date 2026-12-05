@@ -28,6 +28,7 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
+fbq('consent', (function(){try{return localStorage.getItem('mb_consent')==='granted'?'grant':'revoke'}catch(e){return 'revoke'}})());
 fbq('init', '1209246111662934');
 fbq('track', 'PageView');
 </script>
@@ -108,9 +109,14 @@ def layout(fname,title,desc,body,robots='index,follow',canon=True,og_image='asse
       <div><h4>Aide</h4><ul><li><a href="conseils.html">Conseils &amp; guides</a></li><li><a href="index.html#comment">Comment commander</a></li><li><a href="index.html#faq">Questions fréquentes</a></li><li><a data-wa href="#">Nous écrire sur WhatsApp</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a data-wa href="#">💬 WhatsApp : +237 674 17 22 25</a></li><li><a href="tel:+237696673009">📞 Appels : +237 696 67 30 09</a></li><li>Cameroun</li><li><a data-academy href="#">Makaho Academy ↗</a></li><li><span><a data-social="TikTok" href="#">TikTok</a></span></li><li><span><a data-social="Instagram" href="#">Instagram</a></span></li><li><span><a data-social="Facebook" href="#">Facebook</a></span></li></ul></div>
     </div>
-    <div class="footer-bottom"><span>© <span data-year>2026</span> Makaho Shop — un site Makaho Group. Tous droits réservés.</span><span>Prix en FCFA · Disponibilité confirmée sur WhatsApp</span></div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> Makaho Shop — un site Makaho Group. Tous droits réservés.</span><span><a href="mentions-legales.html">Mentions légales &amp; confidentialité</a> · <button type="button" class="linklike" data-open-consent>Gérer mes cookies</button></span></div>
   </div>
 </footer>
+
+<div class="consent" id="consent" role="region" aria-label="Cookies et confidentialité" hidden>
+  <p><strong>Votre confidentialité.</strong> Avec votre accord, nous utilisons le pixel Meta (Facebook) pour mesurer l'efficacité de nos publicités. Rien n'est envoyé sans votre accord. <a href="mentions-legales.html#confidentialite">En savoir plus</a></p>
+  <div class="consent-actions"><button type="button" class="btn btn-line btn-sm" data-consent="denied">Refuser</button><button type="button" class="btn btn-wa btn-sm" data-consent="granted">Accepter</button></div>
+</div>
 
 <div class="wa-float"><a class="btn btn-call" href="tel:+237696673009" aria-label="Appeler le 696 67 30 09">📞</a><a class="btn btn-wa" data-wa href="#">{WA_ICON} Commander sur WhatsApp</a></div>
 
@@ -227,9 +233,67 @@ cat_body=f'''
 
 nf_body=f'''<section class="section"><div class="wrap" style="text-align:center;max-width:640px"><p style="font-size:4rem;margin:0">🛍️</p><h1 style="font-size:3rem">Page introuvable</h1><p class="lead" style="margin-inline:auto">Cette page n'existe pas ou a été déplacée.</p><p><a class="btn btn-dark" href="index.html">Retour à l'accueil</a> <a class="btn btn-wa" data-wa href="#">{WA_ICON} WhatsApp</a></p></div></section>'''
 
+
+LEGAL_DATE = SA.fr_date(datetime.date.today())
+legal_body = f'''<section class="section"><div class="wrap article-wrap">
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">›</span><span aria-current="page">Mentions légales et confidentialité</span></nav>
+  <p class="eyebrow">Informations légales</p>
+  <h1 style="font-size:clamp(2.2rem,5.5vw,3.4rem)">Mentions légales et confidentialité</h1>
+  <p class="meta">Dernière mise à jour : {LEGAL_DATE}</p>
+  <div class="prose">
+
+<h2 id="editeur">Éditeur du site</h2>
+<p><strong>Makaho Shop</strong>, boutique en ligne du groupe Makaho, éditée par <mark>[dénomination et forme juridique à compléter]</mark>. RCCM : <mark>[numéro]</mark> · NIU : <mark>[numéro]</mark>. Siège : <mark>[adresse à compléter]</mark>, Cameroun.</p>
+<p>Appels : <a href="tel:+237696673009">696 67 30 09</a> · WhatsApp : <a data-wa href="#">674 17 22 25</a>. Directeur de la publication : Franck Wamba.</p>
+
+<h2 id="hebergement">Hébergement</h2>
+<p>o2switch, Chemin des Pardiaux, 63000 Clermont-Ferrand, France.</p>
+
+<h2 id="commandes">Commandes et prix</h2>
+<p>Le site ne comporte ni compte client ni paiement en ligne. En cliquant sur « Commander », vous ouvrez WhatsApp avec un message déjà rédigé que vous envoyez vous-même. La disponibilité, la livraison et le mode de paiement sont confirmés avec vous sur WhatsApp avant toute commande ferme. Les prix sont indiqués en francs CFA (FCFA) et peuvent évoluer. Les photos sont données à titre indicatif.</p>
+
+<h2 id="confidentialite">Confidentialité et données personnelles</h2>
+<h3>Ce que nous collectons</h3>
+<ul>
+<li><strong>Vos messages WhatsApp</strong> : ce que vous nous écrivez (nom, numéro, ville ou quartier de livraison, produits choisis). Nous les utilisons uniquement pour répondre à votre demande et traiter votre commande.</li>
+<li><strong>Votre panier</strong> : il est enregistré uniquement sur votre appareil (stockage du navigateur). Il ne nous est pas transmis tant que vous n'envoyez pas votre commande sur WhatsApp.</li>
+<li><strong>Données de navigation (pixel Meta)</strong> : uniquement si vous les acceptez, voir ci-dessous.</li>
+</ul>
+<p>Nous ne vendons ni ne cédons vos informations à des tiers.</p>
+
+<h3>Le pixel Meta (Facebook)</h3>
+<p>Avec votre accord, nous utilisons le pixel de Meta pour mesurer l'efficacité de nos publicités et les montrer aux personnes susceptibles d'être intéressées. Il enregistre les pages que vous consultez, les produits que vous regardez, les ajouts au panier, les recherches effectuées sur la boutique, ainsi que vos clics sur « Commander », sur WhatsApp et sur le numéro d'appel. Il utilise des identifiants (cookies <code>_fbp</code> et <code>_fbc</code>), votre adresse IP et des informations techniques sur votre appareil. Ces données sont transmises à Meta Platforms Ireland Limited et Meta Platforms, Inc. La base légale est <strong>votre consentement</strong>, que vous pouvez retirer à tout moment. Sans votre accord, le pixel n'envoie rien.</p>
+
+<h3 id="cookies">Votre choix</h3>
+<p>Choix actuel : <strong id="consent-status">Aucun choix enregistré</strong></p>
+<p class="cta-line"><button type="button" class="btn btn-wa btn-sm" data-consent="granted">J'accepte le suivi</button> <button type="button" class="btn btn-line btn-sm" data-consent="denied">Je refuse le suivi</button></p>
+
+<h3>Cookies et stockage utilisés</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Nom</th><th>Rôle</th><th>Durée</th><th>Origine</th></tr></thead>
+<tbody>
+<tr><td><code>mb_cart</code></td><td>Contenu de votre panier</td><td>Jusqu'à effacement</td><td>Ce site (sur votre appareil)</td></tr>
+<tr><td><code>mb_consent</code></td><td>Mémorise votre choix sur le suivi</td><td>Jusqu'à effacement</td><td>Ce site (sur votre appareil)</td></tr>
+<tr><td><code>_fbp</code>, <code>_fbc</code></td><td>Mesure publicitaire Meta</td><td>Jusqu'à 90 jours</td><td>Meta, seulement si vous acceptez</td></tr>
+</tbody></table></div>
+<p>Le site charge aussi ses polices depuis Google Fonts : votre adresse IP est alors transmise à Google pour servir ces fichiers.</p>
+
+<h3>Vos droits</h3>
+<p>Vous pouvez demander l'accès à vos données, leur correction, leur suppression, vous opposer à leur traitement ou retirer votre consentement, en nous écrivant sur WhatsApp ou en nous appelant (coordonnées ci-dessus). Nous nous efforçons de respecter la réglementation applicable au Cameroun en matière de protection des données personnelles et, pour les visiteurs résidant dans l'Union européenne, le RGPD. Vous pouvez aussi saisir l'autorité de protection des données de votre pays.</p>
+
+<h2 id="propriete">Propriété intellectuelle et marques</h2>
+<p>Le nom Makaho Shop, le logo, les textes et les guides du site sont la propriété de leur éditeur ; toute reproduction sans autorisation est interdite. Les noms de marques et de produits cités appartiennent à leurs propriétaires respectifs et ne sont utilisés que pour désigner les articles proposés à la vente. Makaho Shop n'est affilié à aucune de ces marques.</p>
+
+<h2 id="responsabilite">Responsabilité</h2>
+<p>Les informations des articles de conseils sont données à titre indicatif et ne remplacent pas l'avis d'un professionnel de santé. En cas d'irritation ou d'allergie, arrêtez l'utilisation du produit et consultez un professionnel.</p>
+
+  </div>
+</div></section>'''
+
 pages={
  'index.html':layout('index.html','Makaho Shop — Parfums, déodorants & montres au Cameroun','Boutique mode au Cameroun : parfums, déodorants et montres. Commandez en 1 clic sur WhatsApp.',index_body,head_extra=HOME_LD),
  'catalogue.html':layout('catalogue.html','Boutique — Parfums, déodorants, montres | Makaho Shop','Tous les produits Makaho Shop : parfums, déodorants et montres. Commande rapide sur WhatsApp.',cat_body),
+ 'mentions-legales.html':layout('mentions-legales.html','Mentions légales et confidentialité | Makaho Shop','Mentions légales, politique de confidentialité et gestion des cookies de la boutique Makaho Shop.',legal_body),
  '404.html':layout('404.html','Page introuvable — Makaho Shop','Page introuvable.',nf_body,robots='noindex',canon=False),
 }
 pages.update(SA.render_pages(ARTICLES, layout))
@@ -240,7 +304,7 @@ for n,c in pages.items(): open(os.path.join(OUT,n),'w',encoding='utf-8').write(c
 # hero cards filled by JS -> simpler: static placeholders replaced in main.js
 open(os.path.join(OUT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n')
 today = datetime.date.today().isoformat()
-urls = [('', today), ('catalogue.html', today), ('conseils.html', max([a['modif'] for a in ARTICLES] + [datetime.date.today()]).isoformat() if ARTICLES else today)]
+urls = [('', today), ('catalogue.html', today), ('mentions-legales.html', today), ('conseils.html', max([a['modif'] for a in ARTICLES] + [datetime.date.today()]).isoformat() if ARTICLES else today)]
 urls += [(a['url'], a['modif'].isoformat()) for a in ARTICLES]
 open(os.path.join(OUT,'sitemap.xml'),'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>\n' % (DOMAIN, u, d) for u, d in urls) + '</urlset>\n')
 print('ok :', len(pages), 'pages,', len(ARTICLES), 'articles')
