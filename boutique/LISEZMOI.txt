@@ -11,6 +11,8 @@ METTRE À JOUR LE CATALOGUE  -> products.js
 - Un produit = un bloc { id, cat, nom, prix, type, hue, desc ... }. Copiez-collez un bloc pour en ajouter.
 - Vraie photo : déposez-la dans assets/produits/ et ajoutez  image: "assets/produits/ma-photo.jpg"  (ou images: [ "a.jpg", "b.jpg" ] pour plusieurs vues)  (format carré conseillé, 800x800).
   Sans photo, un visuel illustré de remplacement s'affiche.
+- Pensez à déposer aussi une version .webp de chaque photo (même nom, ex. ma-photo.webp) :
+  le site l'utilise automatiquement car elle est 2 fois plus légère (sinon il garde le .jpg).
 - ancien: 10000  -> affiche un prix barré + l'étiquette "Promo".  vedette: true -> visible sur l'accueil.
 
 SECTION « CONSEILS » (articles pour le référencement) : voir tools/shop/LISEZMOI.txt
