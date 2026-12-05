@@ -39,3 +39,9 @@ CONSEILS DE RÉDACTION
 
 APRÈS LA MISE EN LIGNE
 - Dans Google Search Console (gratuit), ajoutez shop.makahogroup.com et envoyez le fichier sitemap.xml.
+
+IMPORTANT : NE MODIFIEZ PAS LES FICHIERS .html DE boutique/ À LA MAIN
+Les pages index.html, catalogue.html, conseils.html, mentions-legales.html, 404.html et conseil-*.html sont
+régénérées par tools/shop/build_shop.py : toute retouche faite directement dans ces fichiers serait effacée
+à la prochaine génération. Pour changer un texte, un titre ou une balise, modifiez tools/shop/build_shop.py
+(ou l'article .md), puis régénérez.
