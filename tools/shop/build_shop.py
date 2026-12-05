@@ -16,6 +16,25 @@ import shop_articles as SA
 OUT = os.path.normpath(os.path.join(HERE, '..', '..', 'boutique'))
 DOMAIN='https://shop.makahogroup.com'
 esc = lambda x: html.escape(str(x), quote=True)
+
+# Pixel Meta (Facebook) : placé en dernier dans <head>, juste avant </head>, sur toutes les pages
+META_PIXEL = r'''<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1209246111662934');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1209246111662934&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->'''
 WA_ICON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A12 12 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5Zm-8.5 18.5a10 10 0 0 1-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A10 10 0 1 1 12 22Zm5.500-7.500c-.3-.2-1.800-.9-2-1-.3-.1-.5-.2-.7.2l-.9 1.100c-.2.200-.3.200-.6.100a8 8 0 0 1-4-3.500c-.3-.5.3-.5.9-1.500.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6a1.200 1.200 0 0 0-.9.400 3.800 3.800 0 0 0-1.200 2.800c0 1.700 1.200 3.300 1.400 3.500.2.200 2.400 3.700 5.800 5.100 2.100.9 2.900.9 4 .8.600-.1 1.800-.7 2-1.400.3-.7.3-1.300.2-1.400-.1-.1-.3-.2-.6-.4Z"/></svg>'
 MARK='<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0D1527"/><path d="M32 12 50 30 32 52 14 30Z" fill="none" stroke="#FFB800" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 30h36M24 12l-5 18 13 22M40 12l5 18-13 22" fill="none" stroke="#C9A24B" stroke-width="2.2" stroke-linejoin="round"/></svg>'
 BAG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>'
@@ -63,6 +82,7 @@ def layout(fname,title,desc,body,robots='index,follow',canon=True,og_image='asse
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   {head_extra}
+{META_PIXEL}
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
