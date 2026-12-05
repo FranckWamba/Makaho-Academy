@@ -1,0 +1,41 @@
+MAKAHO SHOP - SECTION « CONSEILS » (ARTICLES)
+=============================================
+
+Les articles sont de VRAIES PAGES HTML (une adresse par article) : c'est ce que Google préfère pour le
+référencement. Elles sont générées automatiquement à partir de fichiers texte simples (format Markdown).
+
+OÙ SONT LES ARTICLES ?
+- Sources (à modifier) : tools/shop/articles/*.md        (1 fichier = 1 article)
+- Pages générées        : boutique/conseils.html (liste) et boutique/conseil-<nom>.html (un par article)
+- Images de couverture  : boutique/assets/conseils/<nom>.jpg  (1200 x 630)
+
+AJOUTER UN ARTICLE
+1. Copiez tools/shop/articles/_modele.md, renommez-le (ex. 08-parfum-pour-mariage.md : le « 08- » sert à
+   l'ordre, le reste devient l'adresse : conseil-parfum-pour-mariage.html).
+2. Remplissez l'en-tête (titre, description, date, catégorie, mots-clés) puis écrivez le texte.
+   - Titres de parties : ##   - sous-titres : ###   - gras : **texte**   - lien : [texte](adresse)
+   - Bouton boutique : [[boutique:parfums|Voir nos parfums]]   (parfums, deodorants, douche, montres)
+   - Bouton WhatsApp : [[whatsapp|Écrivez-nous]]
+   - Une partie « ## Questions fréquentes » avec des « ### Question » est automatiquement transformée en
+     données structurées pour Google (FAQ).
+3. Lancez la génération :   pip install markdown   (une seule fois)   puis   python3 tools/shop/build_shop.py
+   Cela met à jour : les pages d'articles, la page Conseils, l'accueil, le plan du site (sitemap.xml).
+4. Envoyez les fichiers modifiés (dossier boutique/) sur le site : Git Version Control > Update from Remote
+   puis Deploy HEAD Commit.
+   Plus simple : envoyez-moi simplement votre texte, je m'occupe des étapes 1 à 4.
+
+CE QUE LE SITE FAIT AUTOMATIQUEMENT POUR LE RÉFÉRENCEMENT
+- Titre de page et description personnalisés, adresse canonique, balises de partage (WhatsApp, Facebook).
+- Données structurées Google : Article, fil d'Ariane, FAQ.
+- Sommaire cliquable, temps de lecture, articles liés, bouton « Partager sur WhatsApp ».
+- Plan du site (sitemap.xml) mis à jour avec chaque article.
+
+CONSEILS DE RÉDACTION
+- Un mot-clé principal par article, présent dans le titre, la description et le premier paragraphe.
+- 600 à 1 200 mots, des sous-titres clairs, des listes et des tableaux.
+- Un lien vers 1 ou 2 autres articles et un bouton vers la boutique ou WhatsApp.
+- Description : 120 à 160 caractères. Titre : moins de 70 caractères.
+- Ne promettez rien de médical ou d'« authentique » que vous ne pouvez pas prouver.
+
+APRÈS LA MISE EN LIGNE
+- Dans Google Search Console (gratuit), ajoutez shop.makahogroup.com et envoyez le fichier sitemap.xml.
