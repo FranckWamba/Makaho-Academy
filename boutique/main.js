@@ -275,6 +275,13 @@ function initCatLinks() {
   const on = new Set(activeCats().map((c) => c.id));
   $$("[data-cat-link]").forEach((li) => { li.hidden = !on.has(li.dataset.catLink); });
 }
+/* Bouton « Partager sur WhatsApp » des articles */
+function initShare() {
+  $$("[data-share]").forEach((a) => {
+    a.href = "https://wa.me/?text=" + encodeURIComponent(`${a.dataset.share} — ${location.href.split("#")[0]}`);
+    a.target = "_blank"; a.rel = "noopener";
+  });
+}
 function initSocial() {
   $$("[data-social]").forEach((a) => { const u = CONFIG.reseaux[a.dataset.social]; if (u && u !== "#") { a.href = u; a.target = "_blank"; a.rel = "noopener"; } else { a.parentElement.hidden = true; } });
   $$("[data-academy]").forEach((a) => { a.href = CONFIG.academyUrl; });
@@ -282,5 +289,5 @@ function initSocial() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initNav(); initCart(); initProductEvents(); initHome(); initCatalogue(); initWaLinks(); initCatLinks(); initSocial(); initReveal();
+  initNav(); initCart(); initProductEvents(); initHome(); initCatalogue(); initWaLinks(); initShare(); initCatLinks(); initSocial(); initReveal();
 });
