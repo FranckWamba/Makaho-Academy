@@ -17,6 +17,20 @@ OUT = os.path.normpath(os.path.join(HERE, '..', '..', 'boutique'))
 DOMAIN='https://shop.makahogroup.com'
 esc = lambda x: html.escape(str(x), quote=True)
 
+# Google Tag Manager (conteneur GTM-MPZ3WKWJ) : snippet officiel, le plus haut possible dans <head>
+GTM_HEAD = r'''<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MPZ3WKWJ');</script>
+<!-- End Google Tag Manager -->'''
+# … et le <noscript> juste après l'ouverture de <body>
+GTM_BODY = r'''<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MPZ3WKWJ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->'''
+
 # Pixel Meta (Facebook) : placé en dernier dans <head>, juste avant </head>, sur toutes les pages
 META_PIXEL = r'''<!-- Meta Pixel Code -->
 <script>
@@ -59,6 +73,7 @@ def layout(fname,title,desc,body,robots='index,follow',canon=True,og_image='asse
     return f'''<!DOCTYPE html>
 <html lang="fr">
 <head>
+{GTM_HEAD}
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title, quote=False)}</title>
@@ -85,6 +100,7 @@ def layout(fname,title,desc,body,robots='index,follow',canon=True,og_image='asse
 {META_PIXEL}
 </head>
 <body>
+{GTM_BODY}
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <div class="topbar">🛍️ Commandez en 1 clic sur WhatsApp<span class="tb-extra"> · <a href="#" data-wa>{'+237 674 17 22 25'}</a> · 📞 <a href="tel:+237696673009">696 67 30 09</a></span></div>
 <header class="site-header">
