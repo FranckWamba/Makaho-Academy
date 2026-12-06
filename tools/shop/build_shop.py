@@ -17,17 +17,28 @@ OUT = os.path.normpath(os.path.join(HERE, '..', '..', 'boutique'))
 DOMAIN='https://shop.makahogroup.com'
 esc = lambda x: html.escape(str(x), quote=True)
 
-# Google Tag Manager (conteneur GTM-MPZ3WKWJ) : snippet officiel, le plus haut possible dans <head>
+# Google Tag Manager (conteneurs GTM-MPZ3WKWJ et GTM-TZPT9ZHX) : snippet officiel, le plus haut possible dans <head>
 GTM_HEAD = r'''<!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-MPZ3WKWJ');</script>
+<!-- End Google Tag Manager -->
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TZPT9ZHX');</script>
 <!-- End Google Tag Manager -->'''
 # … et le <noscript> juste après l'ouverture de <body>
 GTM_BODY = r'''<!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MPZ3WKWJ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TZPT9ZHX"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->'''
 
