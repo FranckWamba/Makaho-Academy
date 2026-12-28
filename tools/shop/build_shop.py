@@ -53,6 +53,7 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
+fbq('consent', (function(){try{return localStorage.getItem('mb_consent')==='granted'?'grant':'revoke'}catch(e){return 'revoke'}})());
 fbq('init', '1209246111662934');
 fbq('track', 'PageView');
 </script>
@@ -67,16 +68,12 @@ BAG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.
 SA.configure(DOMAIN=DOMAIN, OUT=OUT, WA_ICON=WA_ICON, SITE='Makaho Shop')
 ARTICLES = SA.load_articles(os.path.join(HERE, 'articles'))
 home_articles = SA.home_section(ARTICLES)
-HOME_LD = '<script type="application/ld+json">' + __import__('json').dumps([
-    {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Makaho Shop', 'url': DOMAIN + '/', 'inLanguage': 'fr'},
-    {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Makaho Shop', 'url': DOMAIN + '/',
-     'logo': DOMAIN + '/assets/logo/makaho-shop-icone.png',
-     'contactPoint': [{'@type': 'ContactPoint', 'telephone': '+237674172225', 'contactType': 'customer service', 'availableLanguage': 'French'},
-                      {'@type': 'ContactPoint', 'telephone': '+237696673009', 'contactType': 'customer service', 'availableLanguage': 'French'}]}],
-    ensure_ascii=False) + '</script>'
+HOME_LD = '<script type="application/ld+json">\n' + __import__('json').dumps({'@context': 'https://schema.org', '@graph': [{'@type': 'Store', '@id': 'https://shop.makahogroup.com/#boutique', 'name': 'Makaho Shop', 'url': 'https://shop.makahogroup.com/', 'description': 'Boutique de parfums, déodorants, gels douche et montres basée à Yaoundé, avec livraison partout au Cameroun.', 'image': 'https://shop.makahogroup.com/assets/og-shop.jpg', 'logo': 'https://shop.makahogroup.com/assets/logo/makaho-shop-icone.png', 'telephone': '+237696673009', 'address': {'@type': 'PostalAddress', 'addressLocality': 'Yaoundé', 'addressRegion': 'Centre', 'addressCountry': 'CM'}, 'areaServed': {'@type': 'Country', 'name': 'Cameroun'}, 'currenciesAccepted': 'XAF', 'contactPoint': [{'@type': 'ContactPoint', 'contactType': 'customer service', 'telephone': '+237674172225', 'description': 'Commandes sur WhatsApp', 'availableLanguage': 'fr', 'areaServed': 'CM'}, {'@type': 'ContactPoint', 'contactType': 'sales', 'telephone': '+237696673009', 'description': 'Appels', 'availableLanguage': 'fr', 'areaServed': 'CM'}], 'parentOrganization': {'@type': 'Organization', 'name': 'Makaho Group'}}, {'@type': 'WebSite', '@id': 'https://shop.makahogroup.com/#site', 'url': 'https://shop.makahogroup.com/', 'name': 'Makaho Shop', 'inLanguage': 'fr', 'publisher': {'@id': 'https://shop.makahogroup.com/#boutique'}}]}, ensure_ascii=False, indent=2) + '\n  </script>'
 
 
-def layout(fname,title,desc,body,robots='index,follow',canon=True,og_image='assets/og-shop.jpg',og_type='website',head_extra=''):
+def layout(fname,title,desc,body,robots='index,follow',canon=True,og_image='assets/og-shop.jpg',og_type='website',head_extra='',og_alt=''):
+    og_h = 628 if og_image == 'assets/og-shop.jpg' else 630
+    og_alt = og_alt or 'Makaho Shop : parfums, déodorants et montres, commande sur WhatsApp'
     nav=[('index.html','Accueil'),('catalogue.html','Boutique'),('conseils.html','Conseils'),('index.html#comment','Comment commander'),('index.html#faq','FAQ')]
     cur=' aria-current="page"'
     links=''.join('<a href="%s"%s>%s</a>' % (h, cur if h==fname else '', l) for h,l in nav)
@@ -98,6 +95,9 @@ def layout(fname,title,desc,body,robots='index,follow',canon=True,og_image='asse
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(desc)}">
   <meta property="og:image" content="{DOMAIN}/{og_image}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="{og_h}">
+  <meta property="og:image:alt" content="{esc(og_alt)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc(title)}">
   <meta name="twitter:description" content="{esc(desc)}">
@@ -130,14 +130,19 @@ def layout(fname,title,desc,body,robots='index,follow',canon=True,og_image='asse
   <div class="wrap">
     <div class="footer-grid">
       <div><a class="brand" href="index.html">{MARK}<span class="brand-name">MAKAHO<small>SHOP</small></span></a>
-        <p style="margin-top:1rem;max-width:34ch">Parfums, déodorants, montres et bien plus. Commandez simplement sur WhatsApp.</p></div>
+        <p style="margin-top:1rem;max-width:34ch">Parfums, déodorants, montres et bien plus, à Yaoundé et partout au Cameroun. Commandez simplement sur WhatsApp.</p></div>
       <div><h4>Boutique</h4><ul><li data-cat-link="bijoux"><a href="catalogue.html#bijoux">Bijoux</a></li><li data-cat-link="parfums"><a href="catalogue.html#parfums">Parfums</a></li><li data-cat-link="deodorants"><a href="catalogue.html#deodorants">Déodorants</a></li><li data-cat-link="douche"><a href="catalogue.html#douche">Douche &amp; soins</a></li><li data-cat-link="montres"><a href="catalogue.html#montres">Montres</a></li><li data-cat-link="accessoires"><a href="catalogue.html#accessoires">Accessoires</a></li></ul></div>
       <div><h4>Aide</h4><ul><li><a href="conseils.html">Conseils &amp; guides</a></li><li><a href="index.html#comment">Comment commander</a></li><li><a href="index.html#faq">Questions fréquentes</a></li><li><a data-wa href="#">Nous écrire sur WhatsApp</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a data-wa href="#">💬 WhatsApp : +237 674 17 22 25</a></li><li><a href="tel:+237696673009">📞 Appels : +237 696 67 30 09</a></li><li>📍 Yaoundé · Livraison partout au Cameroun</li><li><a data-academy href="#">Makaho Academy ↗</a></li><li><span><a data-social="TikTok" href="#">TikTok</a></span></li><li><span><a data-social="Instagram" href="#">Instagram</a></span></li><li><span><a data-social="Facebook" href="#">Facebook</a></span></li></ul></div>
     </div>
-    <div class="footer-bottom"><span>© <span data-year>2026</span> Makaho Shop — un site Makaho Group. Tous droits réservés.</span><span>Prix en FCFA · Disponibilité confirmée sur WhatsApp</span></div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> Makaho Shop — un site Makaho Group. Tous droits réservés.</span><span><a href="mentions-legales.html">Mentions légales &amp; confidentialité</a> · <button type="button" class="linklike" data-open-consent>Gérer mes cookies</button></span></div>
   </div>
 </footer>
+
+<div class="consent" id="consent" role="region" aria-label="Cookies et confidentialité" hidden>
+  <p><strong>Votre confidentialité.</strong> Avec votre accord, nous utilisons le pixel Meta (Facebook) pour mesurer l'efficacité de nos publicités. Rien n'est envoyé sans votre accord. <a href="mentions-legales.html#confidentialite">En savoir plus</a></p>
+  <div class="consent-actions"><button type="button" class="btn btn-line btn-sm" data-consent="denied">Refuser</button><button type="button" class="btn btn-wa btn-sm" data-consent="granted">Accepter</button></div>
+</div>
 
 <div class="wa-float"><a class="btn btn-call" href="tel:+237696673009" aria-label="Appeler le 696 67 30 09">📞</a><a class="btn btn-wa" data-wa href="#">{WA_ICON} Commander sur WhatsApp</a></div>
 
@@ -167,9 +172,9 @@ index_body=f'''
 <section class="hero">
   <div class="wrap hero-in">
     <div>
-      <p class="eyebrow">Mode &amp; accessoires · Cameroun</p>
+      <p class="eyebrow">Boutique de parfums · Yaoundé</p>
       <h1>Votre style, <em>livré chez vous.</em></h1>
-      <p class="lead">Parfums, déodorants, montres et bien d'autres articles sélectionnés pour vous. Choisissez, cliquez, et finalisez votre commande directement sur WhatsApp.</p>
+      <p class="lead">Parfums, déodorants, montres et bien d'autres articles sélectionnés à Yaoundé et livrés partout au Cameroun, Douala compris. Choisissez, cliquez, et finalisez votre commande directement sur WhatsApp.</p>
       <div class="hero-actions">
         <a class="btn btn-wa" data-wa href="#">{WA_ICON} Commander sur WhatsApp</a>
         <a class="btn btn-line-light" href="catalogue.html">Voir la boutique →</a>
@@ -202,7 +207,7 @@ index_body=f'''
   <div class="perks">
     <div class="perk reveal"><div class="ic">✨</div><h3>Sélection soignée</h3><p>Des articles choisis pour leur style, leur qualité et leur prix juste.</p></div>
     <div class="perk reveal" style="--d:.08s"><div class="ic">💬</div><h3>Service sur WhatsApp</h3><p>Conseils, photos, disponibilité : on vous répond directement, sans compte à créer.</p></div>
-    <div class="perk reveal" style="--d:.16s"><div class="ic">🚚</div><h3>Livraison organisée</h3><p>Lieu et frais de livraison confirmés avec vous avant l'envoi.</p></div>
+    <div class="perk reveal" style="--d:.16s"><div class="ic">🚚</div><h3>Livraison organisée</h3><p>Livraison partout au Cameroun, depuis Yaoundé. Lieu et frais confirmés avec vous avant l'envoi.</p></div>
     <div class="perk reveal" style="--d:.24s"><div class="ic">🎁</div><h3>Idées cadeaux</h3><p>Coffrets et duos prêts à offrir pour toutes les occasions.</p></div>
   </div>
 </div></section>
@@ -220,7 +225,7 @@ index_body=f'''
   <div class="section-head center reveal"><p class="eyebrow">Questions fréquentes</p><h2>On vous répond</h2></div>
   {faq("Comment passer commande ?","Ajoutez vos articles au panier puis cliquez sur « Commander sur WhatsApp » : votre message est prêt, il suffit de l'envoyer. Vous pouvez aussi commander un seul produit depuis sa fiche.")}
   {faq("Comment payer ?","Le mode de paiement est confirmé avec vous sur WhatsApp au moment de la commande. Aucun paiement n'est demandé sur le site.")}
-  {faq("Comment se passe la livraison ?","Indiquez votre ville ou quartier dans le panier ou le message : nous vous confirmons les modalités et les frais avant tout envoi.")}
+  {faq("Livrez-vous à Douala et dans tout le Cameroun ?","Oui. Nous sommes basés à Yaoundé et livrons partout au Cameroun, y compris à Douala. Indiquez votre ville ou quartier dans le panier ou le message : nous vous confirmons les modalités et les frais avant tout envoi.")}
   {faq("Les produits sont-ils disponibles ?","La disponibilité est vérifiée au moment de votre commande. Si un article manque, nous vous proposons une alternative.")}
   {faq("Puis-je demander des photos ou un conseil ?","Oui, c'est tout l'intérêt de WhatsApp : écrivez-nous au +237 674 17 22 25, nous vous envoyons des photos supplémentaires et vous aidons à choisir. Vous préférez parler ? Appelez-nous au 696 67 30 09.")}
 </div></section>
@@ -232,7 +237,7 @@ index_body=f'''
 '''
 
 cat_body=f'''
-<section class="page-hero"><div class="wrap"><p class="eyebrow">La boutique</p><h1 style="font-size:clamp(2.4rem,6vw,4rem)">Tous nos produits</h1><p class="lead">Filtrez par univers, triez par prix, et commandez en un clic sur WhatsApp.</p></div></section>
+<section class="page-hero"><div class="wrap"><p class="eyebrow">La boutique</p><h1 style="font-size:clamp(2.4rem,6vw,4rem)">Tous nos produits</h1><p class="lead">Filtrez par univers, triez par prix, et commandez en un clic sur WhatsApp. Livraison partout au Cameroun depuis Yaoundé.</p></div></section>
 <div class="toolbar"><div class="wrap toolbar-in">
   <div class="chips" id="chips" role="group" aria-label="Catégories"></div>
   <div class="tools">
@@ -254,9 +259,67 @@ cat_body=f'''
 
 nf_body=f'''<section class="section"><div class="wrap" style="text-align:center;max-width:640px"><p style="font-size:4rem;margin:0">🛍️</p><h1 style="font-size:3rem">Page introuvable</h1><p class="lead" style="margin-inline:auto">Cette page n'existe pas ou a été déplacée.</p><p><a class="btn btn-dark" href="index.html">Retour à l'accueil</a> <a class="btn btn-wa" data-wa href="#">{WA_ICON} WhatsApp</a></p></div></section>'''
 
+
+LEGAL_DATE = SA.fr_date(datetime.date.today())
+legal_body = f'''<section class="section"><div class="wrap article-wrap">
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">›</span><span aria-current="page">Mentions légales et confidentialité</span></nav>
+  <p class="eyebrow">Informations légales</p>
+  <h1 style="font-size:clamp(2.2rem,5.5vw,3.4rem)">Mentions légales et confidentialité</h1>
+  <p class="meta">Dernière mise à jour : {LEGAL_DATE}</p>
+  <div class="prose">
+
+<h2 id="editeur">Éditeur du site</h2>
+<p><strong>Makaho Shop</strong>, boutique en ligne du groupe Makaho, éditée par <mark>[dénomination et forme juridique à compléter]</mark>. RCCM : <mark>[numéro]</mark> · NIU : <mark>[numéro]</mark>. Siège : <mark>[adresse à compléter]</mark>, Cameroun.</p>
+<p>Appels : <a href="tel:+237696673009">696 67 30 09</a> · WhatsApp : <a data-wa href="#">674 17 22 25</a>. Directeur de la publication : Franck Wamba.</p>
+
+<h2 id="hebergement">Hébergement</h2>
+<p>o2switch, Chemin des Pardiaux, 63000 Clermont-Ferrand, France.</p>
+
+<h2 id="commandes">Commandes et prix</h2>
+<p>Le site ne comporte ni compte client ni paiement en ligne. En cliquant sur « Commander », vous ouvrez WhatsApp avec un message déjà rédigé que vous envoyez vous-même. La disponibilité, la livraison et le mode de paiement sont confirmés avec vous sur WhatsApp avant toute commande ferme. Les prix sont indiqués en francs CFA (FCFA) et peuvent évoluer. Les photos sont données à titre indicatif.</p>
+
+<h2 id="confidentialite">Confidentialité et données personnelles</h2>
+<h3>Ce que nous collectons</h3>
+<ul>
+<li><strong>Vos messages WhatsApp</strong> : ce que vous nous écrivez (nom, numéro, ville ou quartier de livraison, produits choisis). Nous les utilisons uniquement pour répondre à votre demande et traiter votre commande.</li>
+<li><strong>Votre panier</strong> : il est enregistré uniquement sur votre appareil (stockage du navigateur). Il ne nous est pas transmis tant que vous n'envoyez pas votre commande sur WhatsApp.</li>
+<li><strong>Données de navigation (pixel Meta)</strong> : uniquement si vous les acceptez, voir ci-dessous.</li>
+</ul>
+<p>Nous ne vendons ni ne cédons vos informations à des tiers.</p>
+
+<h3>Le pixel Meta (Facebook)</h3>
+<p>Avec votre accord, nous utilisons le pixel de Meta pour mesurer l'efficacité de nos publicités et les montrer aux personnes susceptibles d'être intéressées. Il enregistre les pages que vous consultez, les produits que vous regardez, les ajouts au panier, les recherches effectuées sur la boutique, ainsi que vos clics sur « Commander », sur WhatsApp et sur le numéro d'appel. Il utilise des identifiants (cookies <code>_fbp</code> et <code>_fbc</code>), votre adresse IP et des informations techniques sur votre appareil. Ces données sont transmises à Meta Platforms Ireland Limited et Meta Platforms, Inc. La base légale est <strong>votre consentement</strong>, que vous pouvez retirer à tout moment. Sans votre accord, le pixel n'envoie rien.</p>
+
+<h3 id="cookies">Votre choix</h3>
+<p>Choix actuel : <strong id="consent-status">Aucun choix enregistré</strong></p>
+<p class="cta-line"><button type="button" class="btn btn-wa btn-sm" data-consent="granted">J'accepte le suivi</button> <button type="button" class="btn btn-line btn-sm" data-consent="denied">Je refuse le suivi</button></p>
+
+<h3>Cookies et stockage utilisés</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Nom</th><th>Rôle</th><th>Durée</th><th>Origine</th></tr></thead>
+<tbody>
+<tr><td><code>mb_cart</code></td><td>Contenu de votre panier</td><td>Jusqu'à effacement</td><td>Ce site (sur votre appareil)</td></tr>
+<tr><td><code>mb_consent</code></td><td>Mémorise votre choix sur le suivi</td><td>Jusqu'à effacement</td><td>Ce site (sur votre appareil)</td></tr>
+<tr><td><code>_fbp</code>, <code>_fbc</code></td><td>Mesure publicitaire Meta</td><td>Jusqu'à 90 jours</td><td>Meta, seulement si vous acceptez</td></tr>
+</tbody></table></div>
+<p>Le site charge aussi ses polices depuis Google Fonts : votre adresse IP est alors transmise à Google pour servir ces fichiers.</p>
+
+<h3>Vos droits</h3>
+<p>Vous pouvez demander l'accès à vos données, leur correction, leur suppression, vous opposer à leur traitement ou retirer votre consentement, en nous écrivant sur WhatsApp ou en nous appelant (coordonnées ci-dessus). Nous nous efforçons de respecter la réglementation applicable au Cameroun en matière de protection des données personnelles et, pour les visiteurs résidant dans l'Union européenne, le RGPD. Vous pouvez aussi saisir l'autorité de protection des données de votre pays.</p>
+
+<h2 id="propriete">Propriété intellectuelle et marques</h2>
+<p>Le nom Makaho Shop, le logo, les textes et les guides du site sont la propriété de leur éditeur ; toute reproduction sans autorisation est interdite. Les noms de marques et de produits cités appartiennent à leurs propriétaires respectifs et ne sont utilisés que pour désigner les articles proposés à la vente. Makaho Shop n'est affilié à aucune de ces marques.</p>
+
+<h2 id="responsabilite">Responsabilité</h2>
+<p>Les informations des articles de conseils sont données à titre indicatif et ne remplacent pas l'avis d'un professionnel de santé. En cas d'irritation ou d'allergie, arrêtez l'utilisation du produit et consultez un professionnel.</p>
+
+  </div>
+</div></section>'''
+
 pages={
- 'index.html':layout('index.html','Makaho Shop — Parfums, déodorants & montres au Cameroun','Boutique mode au Cameroun : parfums, déodorants et montres. Commandez en 1 clic sur WhatsApp.',index_body,head_extra=HOME_LD),
- 'catalogue.html':layout('catalogue.html','Boutique — Parfums, déodorants, montres | Makaho Shop','Tous les produits Makaho Shop : parfums, déodorants et montres. Commande rapide sur WhatsApp.',cat_body),
+ 'index.html':layout('index.html','Parfums, déodorants & montres à Yaoundé | Makaho Shop','Makaho Shop, boutique de parfums à Yaoundé : parfums, déodorants et montres, prix en FCFA. Livraison partout au Cameroun, Douala compris. Commande sur WhatsApp.',index_body,head_extra=HOME_LD),
+ 'catalogue.html':layout('catalogue.html','Parfums, déodorants et montres en ligne, prix en FCFA | Makaho Shop','Tous les produits Makaho Shop avec leurs prix en FCFA : parfums, déodorants, gels douche et montres. Expédiés depuis Yaoundé, livrés partout au Cameroun.',cat_body),
+ 'mentions-legales.html':layout('mentions-legales.html','Mentions légales et confidentialité | Makaho Shop','Mentions légales, politique de confidentialité et gestion des cookies de la boutique Makaho Shop.',legal_body),
  '404.html':layout('404.html','Page introuvable — Makaho Shop','Page introuvable.',nf_body,robots='noindex',canon=False),
 }
 pages.update(SA.render_pages(ARTICLES, layout))
@@ -267,7 +330,7 @@ for n,c in pages.items(): open(os.path.join(OUT,n),'w',encoding='utf-8').write(c
 # hero cards filled by JS -> simpler: static placeholders replaced in main.js
 open(os.path.join(OUT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n')
 today = datetime.date.today().isoformat()
-urls = [('', today), ('catalogue.html', today), ('conseils.html', max([a['modif'] for a in ARTICLES] + [datetime.date.today()]).isoformat() if ARTICLES else today)]
+urls = [('', today), ('catalogue.html', today), ('mentions-legales.html', today), ('conseils.html', max([a['modif'] for a in ARTICLES] + [datetime.date.today()]).isoformat() if ARTICLES else today)]
 urls += [(a['url'], a['modif'].isoformat()) for a in ARTICLES]
 open(os.path.join(OUT,'sitemap.xml'),'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>\n' % (DOMAIN, u, d) for u, d in urls) + '</urlset>\n')
 print('ok :', len(pages), 'pages,', len(ARTICLES), 'articles')

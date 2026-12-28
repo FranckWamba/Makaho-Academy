@@ -183,7 +183,7 @@ def article_page(a, arts, layout):
   {('<aside class="related"><h2>À lire aussi</h2><div class="arts">' + rel_html + '</div></aside>') if rel_html else ''}
 </div></section>'''
     title = a['titre_seo'] or ('%s | %s' % (a['titre'], CFG['SITE']))
-    return layout(a['url'], title, a['description'], body, og_image=cover(a), og_type='article', head_extra=head_extra)
+    return layout(a['url'], title, a['description'], body, og_image=cover(a), og_type='article', head_extra=head_extra, og_alt=a['titre'])
 
 
 # ---------------------------------------------------------------- page « Conseils »
